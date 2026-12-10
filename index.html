@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="only light">
+<meta name="robots" content="noindex">
+<title>Nael Talbi · Systèmes, réseaux, IA</title>
+<meta name="description" content="Nael Talbi, administrateur systèmes et réseaux en formation à Marseille. Home lab Proxmox, Active Directory, supervision, sauvegardes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=16">
+</head>
+<body>
+
+<header class="barre">
+  <a class="nom" href="#haut">Nael Talbi</a>
+  <nav>
+    <a href="#lab">Le lab</a>
+    <a href="#competences">Compétences</a>
+    <a href="#ia">IA</a>
+    <a href="#certifs">Certifs</a>
+    <a href="#parcours">Parcours</a>
+    <a href="#projets">Projets</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="heure"><span class="point"></span><span>Marseille <span id="heure">--:--</span></span></div>
+</header>
+
+<canvas id="toile" aria-label="Maquette 3D de mon home lab : une baie avec un routeur, un hyperviseur et ses machines"></canvas>
+
+<main id="haut">
+
+  <!-- ACCUEIL -->
+  <section class="accueil">
+    <h1 class="geant" aria-label="Nael Talbi"><span><i>Nael</i></span><span><i>Talbi</i></span></h1>
+    
+    <div class="socle">
+      <div><span class="etiq">Métier</span><p>Systèmes, réseaux et IA appliquée, en formation</p></div>
+      <div><span class="etiq">En ce moment</span><p>Alternant dans un groupe de 17 cliniques · cofondateur de Phocelia</p></div>
+      <div><span class="etiq">Terrain de jeu</span><p>Un home lab Proxmox de 11 machines, monté et supervisé chez moi</p></div>
+      <div><span class="etiq">Visite</span><p><a class="ouvrir" href="#lab">Ouvrir la baie <span>↓</span></a></p></div>
+    </div>
+  </section>
+
+  <!-- LE LAB : défilement épinglé, une unité de la baie par étape -->
+  <section class="lab" id="lab">
+    <div class="piste" id="piste">
+      <div class="colle">
+        <div class="titre-lab etiq"><span>Home lab · baie 01</span><span id="labCompteur">00 / 11</span></div>
+        <div class="panneaux" id="panneaux"></div>
+        <div class="avance" id="avance" aria-label="Étapes de la visite"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="chiffres">
+    <div class="rv"><b>11</b><span class="etiq">conteneurs et VM</span></div>
+    <div class="rv"><b>3</b><span class="etiq">réseaux séparés</span></div>
+    <div class="rv"><b>10</b><span class="etiq">services supervisés</span></div>
+    <div class="rv"><b>02:00</b><span class="etiq">sauvegarde, chaque nuit</span></div>
+  </div>
+
+  <!-- LE PLAN : schéma réseau dessiné, paquets qui circulent -->
+  <section class="bloc plan" id="plan">
+    <div class="bloc-tete">
+      <span class="etiq rv">01 · Le plan</span>
+      <h2 class="rv">Comment tout se tient</h2>
+      <p class="intro rv">Le même lab, vu d'en haut. Trois réseaux séparés, un seul point d'entrée, et rien d'ouvert sur Internet.</p>
+    </div>
+    <div class="schema rv" data-schema>
+      <svg viewBox="0 0 1200 600" role="img" aria-label="Schéma du home lab : Internet, box, routeur DD-WRT, réseau de la maison, VLAN isolé avec l'hyperviseur Proxmox et ses machines, pfSense et son réseau de test, accès distant par Tailscale, alertes vers Discord">
+        <g class="liens">
+          <path id="l-net" d="M150 300 H215"/>
+          <path id="l-box" d="M335 300 H385"/>
+          <path id="l-maison" d="M505 290 C 530 290 530 130 560 130"/>
+          <path id="l-vlan" d="M505 310 C 525 310 525 330 545 330"/>
+          <path id="l-pfs" d="M876 432 H930"/>
+          <path id="l-pbs" d="M832 335 C 832 470 880 470 880 520"/>
+          <path id="l-kuma" d="M716 300 C 716 210 300 210 160 470" class="pointille"/>
+          <path id="l-ts" d="M330 520 C 450 520 450 470 560 470" class="pointille"/>
+        </g>
+        <g class="noeuds">
+          <g><rect x="40" y="276" width="110" height="48"/><text x="95" y="305">INTERNET</text></g>
+          <g><rect x="215" y="276" width="120" height="48"/><text x="275" y="305">BOX FAI</text></g>
+          <g class="fort"><rect x="385" y="266" width="120" height="68"/><text x="445" y="296">ROUTEUR</text><text x="445" y="316" class="petit">DD-WRT · VLAN</text></g>
+
+          <g class="zone"><rect x="560" y="70" width="300" height="120"/><text x="575" y="92" class="titre-zone">RÉSEAU DE LA MAISON</text></g>
+          <g><rect x="580" y="110" width="120" height="54"/><text x="640" y="142">PC WINDOWS</text></g>
+          <g><rect x="716" y="110" width="124" height="54"/><text x="778" y="142">MACBOOK</text></g>
+
+          <g class="zone"><rect x="545" y="225" width="620" height="345"/><text x="560" y="247" class="titre-zone">VLAN 2 · ISOLÉ</text></g>
+          <g class="hote"><rect x="565" y="262" width="580" height="290"/><text x="580" y="284" class="titre-zone">PROXMOX VE · OPTIPLEX 3070</text></g>
+          <g><rect x="580" y="300" width="100" height="52"/><text x="630" y="331">ADGUARD</text></g>
+          <g><rect x="690" y="300" width="100" height="52"/><text x="740" y="331">KUMA</text></g>
+          <g><rect x="800" y="300" width="100" height="52"/><text x="850" y="331">PBS</text></g>
+          <g><rect x="910" y="300" width="100" height="52"/><text x="960" y="331">PROXY</text></g>
+          <g><rect x="1020" y="300" width="110" height="52"/><text x="1075" y="331">PORTAIL</text></g>
+          <g><rect x="580" y="406" width="100" height="52"/><text x="630" y="437">DC01</text></g>
+          <g><rect x="690" y="406" width="100" height="52"/><text x="740" y="437">GLPI</text></g>
+          <g class="fort"><rect x="800" y="406" width="76" height="52"/><text x="838" y="437">PFSENSE</text></g>
+          <g class="zone"><rect x="930" y="380" width="200" height="104"/><text x="942" y="400" class="titre-zone">LAN DE TEST</text></g>
+          <g><rect x="945" y="414" width="80" height="50"/><text x="985" y="444">DEBIAN</text></g>
+          <g><rect x="1035" y="414" width="82" height="50"/><text x="1076" y="444">WIN 11</text></g>
+          <g><rect x="580" y="500" width="160" height="38"/><text x="660" y="524" class="petit">SSD · SYSTÈMES</text></g>
+          <g><rect x="800" y="500" width="200" height="38"/><text x="900" y="524" class="petit">NVME · SAUVEGARDES</text></g>
+
+          <g><rect x="210" y="496" width="120" height="48"/><text x="270" y="519">DEHORS</text><text x="270" y="535" class="petit">TAILSCALE</text></g>
+          <g><rect x="60" y="470" width="110" height="48"/><text x="115" y="499">DISCORD</text></g>
+        </g>
+        <g class="paquets">
+          <rect width="9" height="9" x="-4.5" y="-4.5"><animateMotion dur="3.2s" repeatCount="indefinite"><mpath href="#l-net"/></animateMotion></rect>
+          <rect width="9" height="9" x="-4.5" y="-4.5"><animateMotion dur="2.4s" begin=".6s" repeatCount="indefinite"><mpath href="#l-box"/></animateMotion></rect>
+          <rect width="9" height="9" x="-4.5" y="-4.5"><animateMotion dur="3s" begin=".2s" repeatCount="indefinite"><mpath href="#l-maison"/></animateMotion></rect>
+          <rect width="9" height="9" x="-4.5" y="-4.5"><animateMotion dur="2.2s" begin="1s" repeatCount="indefinite"><mpath href="#l-vlan"/></animateMotion></rect>
+          <rect width="9" height="9" x="-4.5" y="-4.5"><animateMotion dur="2.6s" begin=".4s" repeatCount="indefinite"><mpath href="#l-pfs"/></animateMotion></rect>
+          <rect width="9" height="9" x="-4.5" y="-4.5"><animateMotion dur="4s" begin="1.4s" repeatCount="indefinite"><mpath href="#l-pbs"/></animateMotion></rect>
+          <rect width="9" height="9" x="-4.5" y="-4.5"><animateMotion dur="5s" begin="2s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#l-kuma"/></animateMotion></rect>
+          <rect width="9" height="9" x="-4.5" y="-4.5"><animateMotion dur="3.6s" begin=".8s" repeatCount="indefinite"><mpath href="#l-ts"/></animateMotion></rect>
+        </g>
+      </svg>
+      <div class="legende etiq"><span><i class="l-plein"></i>liaison réseau</span><span><i class="l-point"></i>tunnel ou alerte</span><span><i class="l-paquet"></i>trafic</span><span>Adresses volontairement masquées</span></div>
+    </div>
+  </section>
+
+  <!-- COMPÉTENCES -->
+  <section class="bloc" id="competences">
+    <div class="bloc-tete">
+      <span class="etiq rv">02 · Compétences</span>
+      <h2 class="rv">Ce que je sais faire</h2>
+      <p class="intro rv">Pas une liste de logos : ce que je fais vraiment, avec quoi, et où je l'ai prouvé.</p>
+    </div>
+    <div class="lignes">
+      <div class="ligne rv"><span class="etiq">01</span><h3>Systèmes</h3><p>Installer, configurer et maintenir des serveurs Windows et Linux, virtualiser.</p><p class="gris">Proxmox VE, LXC, Windows Server 2022, Debian 13, Active Directory, GPO</p></div>
+      <div class="ligne rv"><span class="etiq">02</span><h3>Réseaux</h3><p>Découper un réseau, isoler ce qui doit l'être, faire circuler ce qui doit passer.</p><p class="gris">VLAN, DHCP, DNS, pfSense, DD-WRT, switchs Cisco, brassage</p></div>
+      <div class="ligne rv"><span class="etiq">03</span><h3>Sécurité</h3><p>Réduire la surface d'attaque et pouvoir repartir après un incident.</p><p class="gris">Clés SSH, moindre privilège, certificats internes, sauvegardes, exercice de crise cyber</p></div>
+      <div class="ligne rv"><span class="etiq">04</span><h3>Supervision</h3><p>Savoir qu'un service tombe avant que quelqu'un ne le signale.</p><p class="gris">Uptime Kuma, Zabbix, alertes Discord, tableau de bord maison</p></div>
+      <div class="ligne rv"><span class="etiq">05</span><h3>Support</h3><p>Prendre une demande, la résoudre, la tracer, sur un parc de 17 établissements.</p><p class="gris">Jira Service Management, GLPI, sessions TSE, postes Windows</p></div>
+      <div class="ligne rv"><span class="etiq">06</span><h3>IA appliquée</h3><p>Faire travailler des agents d'IA sur de vraies tâches, avec des règles, une mémoire et un contrôle humain.</p><p class="gris">Claude Code, Codex, Gemini, automatisations, second cerveau Obsidian</p></div>
+      <div class="ligne rv"><span class="etiq">07</span><h3>Automatisation</h3><p>Écrire une fois ce que je ferais cent fois à la main.</p><p class="gris">PowerShell, Bash, scripts BAT, Python</p></div>
+    </div>
+  </section>
+
+  <!-- IA -->
+  <section class="bloc ia" id="ia">
+    <div class="bloc-tete">
+      <span class="etiq rv">03 · Intelligence artificielle</span>
+      <h2 class="rv">L'IA travaille avec moi</h2>
+      <p class="intro rv">J'utilise des agents d'IA tous les jours, sur mes serveurs comme dans mon entreprise. Pas pour aller plus vite à tout prix : pour faire plus, sans baisser la garde.</p>
+    </div>
+    <div class="schema schema-ia rv" data-schema>
+      <svg viewBox="0 0 1200 340" role="img" aria-label="Boucle de travail avec un agent IA : ma demande, l'agent, ses règles, les machines par SSH, le journal, puis ma relecture ; un second modèle donne un avis en lecture seule">
+        <g class="liens">
+          <path id="a1" d="M200 150 H290"/>
+          <path id="a2" d="M470 150 H540"/>
+          <path id="a3" d="M740 150 H810"/>
+          <path id="a4" d="M990 150 H1040"/>
+          <path id="a5" d="M1110 190 C 1110 320 110 320 110 190"/>
+          <path id="a6" d="M380 110 V72" class="pointille"/>
+        </g>
+        <g class="noeuds">
+          <g class="fort"><rect x="20" y="110" width="180" height="80"/><text x="110" y="146">MOI</text><text x="110" y="168" class="petit">la demande</text></g>
+          <g><rect x="290" y="110" width="180" height="80"/><text x="380" y="146">L'AGENT</text><text x="380" y="168" class="petit">Claude Code · Codex</text></g>
+          <g class="fort"><rect x="540" y="96" width="200" height="108"/><text x="640" y="130">LES RÈGLES</text><text x="640" y="152" class="petit">jamais de mot de passe</text><text x="640" y="170" class="petit">instantané avant d'agir</text><text x="640" y="188" class="petit">une étape, un contrôle</text></g>
+          <g><rect x="810" y="110" width="180" height="80"/><text x="900" y="146">LES MACHINES</text><text x="900" y="168" class="petit">SSH par clé</text></g>
+          <g><rect x="1040" y="110" width="140" height="80"/><text x="1110" y="146">LE JOURNAL</text><text x="1110" y="168" class="petit">doc + Obsidian</text></g>
+          <g><rect x="280" y="14" width="200" height="58"/><text x="380" y="40">2e AVIS</text><text x="380" y="58" class="petit">autre modèle, lecture seule</text></g>
+          <text x="610" y="312" class="petit note">je relis, je valide</text>
+        </g>
+        <g class="paquets">
+          <rect width="9" height="9" x="-4.5" y="-4.5"><animateMotion dur="1.6s" repeatCount="indefinite"><mpath href="#a1"/></animateMotion></rect>
+          <rect width="9" height="9" x="-4.5" y="-4.5"><animateMotion dur="1.6s" begin=".4s" repeatCount="indefinite"><mpath href="#a2"/></animateMotion></rect>
+          <rect width="9" height="9" x="-4.5" y="-4.5"><animateMotion dur="1.6s" begin=".8s" repeatCount="indefinite"><mpath href="#a3"/></animateMotion></rect>
+          <rect width="9" height="9" x="-4.5" y="-4.5"><animateMotion dur="1.6s" begin="1.2s" repeatCount="indefinite"><mpath href="#a4"/></animateMotion></rect>
+          <rect width="9" height="9" x="-4.5" y="-4.5"><animateMotion dur="4s" begin="1.6s" repeatCount="indefinite"><mpath href="#a5"/></animateMotion></rect>
+          <rect width="9" height="9" x="-4.5" y="-4.5"><animateMotion dur="2s" begin=".5s" repeatCount="indefinite"><mpath href="#a6"/></animateMotion></rect>
+        </g>
+      </svg>
+    </div>
+    <div class="cartes-ia">
+      <article class="rv"><span class="etiq">01</span><h3>Des agents sur mes infras</h3><p>Claude Code, Codex et Gemini m'aident à diagnostiquer une panne, écrire et relire des scripts PowerShell ou Bash, et rédiger mes procédures. Je garde la main sur chaque commande.</p></article>
+      <article class="rv"><span class="etiq">02</span><h3>Des garde-fous écrits</h3><p>Chaque agent lit mes règles avant d'agir : aucun mot de passe lu ni écrit, instantané Proxmox avant toute action risquée, une étape puis une vérification, et un second modèle en lecture seule pour contre-vérifier.</p></article>
+      <article class="rv"><span class="etiq">03</span><h3>Une mémoire qui dure</h3><p>Un second cerveau dans Obsidian : un index, une note par projet, un journal. Un script branché sur l'agent l'oblige à documenter à la fin de chaque tâche.</p></article>
+      <article class="rv"><span class="etiq">04</span><h3>Automatiser le reste</h3><p>Alertes de supervision envoyées sur Discord, sauvegardes surveillées chaque nuit, générateurs de scripts, documents produits automatiquement. Ce qui se répète ne se fait plus à la main.</p></article>
+      <article class="rv"><span class="etiq">05</span><h3>Le transmettre</h3><p>Avec Phocelia, je forme des équipes à l'IA (l'AI Act impose de former les salariés qui l'utilisent) et j'automatise leurs tâches. Certifié Google Gemini, Student et Educator.</p></article>
+    </div>
+  </section>
+
+  <!-- CERTIFICATIONS : pile de diplômes qu'on feuillette au défilement -->
+  <section class="bloc certifs" id="certifs">
+    <div class="bloc-tete">
+      <span class="etiq rv">04 · Certifications</span>
+      <h2 class="rv">Les papiers qui le prouvent</h2>
+      <p class="intro rv">Quatre certifications en IA et en cybersécurité, et le CCNA en cours. Faites défiler pour feuilleter la pile.</p>
+    </div>
+    <div class="certifs-piste" id="certifsPiste">
+      <div class="certifs-colle">
+        <ol class="certifs-liste" id="certifsListe">
+        <li data-i="0"><span class="etiq">01</span><div><h3>Gemini Certified Educator</h3><p class="etiq">Google for Education · 09/12/2026 · valable jusqu'en 2029</p><p class="desc">Utiliser l'IA de Google de façon responsable pour préparer des formations adaptées à chaque public.</p></div></li>
+        <li data-i="1"><span class="etiq">02</span><div><h3>Gemini Certified Student</h3><p class="etiq">Google for Education · 09/12/2026 · examen réussi à 83 %</p><p class="desc">Fonctionnement de l'IA générative, prompts efficaces, vérification critique des réponses.</p></div></li>
+        <li data-i="2"><span class="etiq">03</span><div><h3>SecNumacadémie</h3><p class="etiq">ANSSI · 02/10/2024 · 4 modules, 96 % de moyenne</p><p class="desc">Panorama de la SSI, authentification forte, sécurité sur Internet, poste de travail et nomadisme.</p></div></li>
+        <li data-i="3"><span class="etiq">04</span><div><h3>SensCyber</h3><p class="etiq">Cybermalveillance.gouv.fr · 02/10/2024 · e-sensibilisation</p><p class="desc">Menaces actuelles, bonnes pratiques, et savoir sensibiliser ses collègues.</p></div></li>
+        <li data-i="4"><span class="etiq">05</span><div><h3>CCNA <em class="en-cours">en cours</em></h3><p class="etiq">Cisco Networking Academy · module 1 validé</p><p class="desc">Réseaux, commutation et routage : VLAN 802.1Q, routage inter-VLAN, Cisco IOS en ligne de commande. Modules 2 et 3 en cours.</p></div></li>
+        </ol>
+        <div class="certifs-scene" id="certifsScene">
+        <figure class="diplome" data-i="0"><img src="img/certifs/gemini-educator.jpg" alt="Certificat Gemini Certified Educator, Google for Education, au nom de Nael Talbi" width="1200" height="926" decoding="async" loading="lazy"><span class="reflet"></span><span class="tampon">CERTIFIÉ</span></figure>
+        <figure class="diplome" data-i="1"><img src="img/certifs/gemini-student.jpg" alt="Certificat Gemini Certified Student, Google for Education, au nom de Nael Talbi" width="1200" height="926" decoding="async" loading="lazy"><span class="reflet"></span><span class="tampon">83 %</span></figure>
+        <figure class="diplome" data-i="2"><img src="img/certifs/secnum-anssi.jpg" alt="Certificat SecNumacadémie, ANSSI, au nom de Nael Talbi" width="1200" height="848" decoding="async" loading="lazy"><span class="reflet"></span><span class="tampon">96 %</span></figure>
+        <figure class="diplome portrait" data-i="3"><img src="img/certifs/senscyber.jpg" alt="Certificat SensCyber, Cybermalveillance.gouv.fr, au nom de Nael Talbi" width="848" height="1200" decoding="async" loading="lazy"><span class="reflet"></span><span class="tampon">SUIVIE</span></figure>
+        <figure class="diplome vierge" data-i="4" aria-label="CCNA, Cisco Networking Academy, en cours : module 1 validé, modules 2 et 3 en cours">
+          <div class="feuille">
+            <span class="etiq">Cisco Networking Academy</span>
+            <b class="feuille-titre">CCNA</b>
+            <span class="feuille-sous">Cisco Certified Network Associate</span>
+            <ol class="modules">
+              <li class="ok"><span>01</span>Introduction aux réseaux<i>validé</i></li>
+              <li class="encours"><span>02</span>Commutation, routage, sans fil<i>en cours</i></li>
+              <li><span>03</span>Réseaux d'entreprise, sécurité, automatisation<i>à venir</i></li>
+            </ol>
+            <div class="jauge"><span></span></div>
+          </div>
+          <span class="tampon">EN COURS</span>
+        </figure>
+          <div class="certifs-compteur etiq"><b id="certifsN">01</b> / 05</div>
+        </div>
+      </div>
+    </div>
+    <p class="certifs-aussi rv"><span class="etiq">Aussi suivis</span> Atelier RGPD, CNIL (données de santé, durées de conservation)</p>
+  </section>
+
+  <!-- BANDEAU : outils, qui glisse avec le défilement -->
+  <div class="bandeau" aria-hidden="true"><div class="bandeau-piste" id="bandeau">PROXMOX · ACTIVE DIRECTORY · PFSENSE · CLAUDE CODE · POWERSHELL · ZABBIX · TAILSCALE · CODEX · GLPI · BASH · CADDY · GEMINI · VLAN · </div></div>
+
+  <!-- PARCOURS -->
+  <section class="bloc parcours" id="parcours">
+    <div class="bloc-tete">
+      <span class="etiq rv">05 · Parcours</span>
+      <h2 class="rv">D'où je viens</h2>
+    </div>
+    <div class="lignes">
+      <div class="ligne rv"><span class="etiq">2026 →</span><h3>Phocelia</h3><p>Cofondateur. Conseil en intelligence artificielle et en infrastructure pour les petites entreprises de Marseille.</p></div>
+      <div class="ligne rv"><span class="etiq">2026 →</span><h3>Clinique Montfleuri</h3><p>Alternant en informatique dans un groupe de 17 établissements de santé : support, postes, réseau, exercices de crise.</p></div>
+      <div class="ligne rv"><span class="etiq">2025 → 2027</span><h3>BTS SIO SISR</h3><p>Services informatiques aux organisations, option systèmes et réseaux. M2S Formation, Marseille.</p></div>
+      <div class="ligne rv"><span class="etiq">Depuis 2025</span><h3>Home lab</h3><p>Un ancien PC de bureau devenu hyperviseur. Tout ce que j'apprends, je le monte ici d'abord.</p></div>
+    </div>
+  </section>
+
+  <!-- MÉTHODE -->
+  <section class="bloc methode" id="methode">
+    <div class="bloc-tete">
+      <span class="etiq rv">06 · Méthode</span>
+      <h2 class="rv">Quatre réflexes</h2>
+      <p class="intro rv">Ce qui ne change pas, que ce soit dans mon salon, au labo de l'école ou dans une clinique.</p>
+    </div>
+    <div class="reflexes">
+      <article class="rv"><b>01</b><h3>Je documente</h3><p>Une procédure par installation, un README par projet, une trace dans chaque ticket. Si je pars demain, quelqu'un reprend.</p></article>
+      <article class="rv"><b>02</b><h3>Je supervise</h3><p>Uptime Kuma chez moi, Zabbix à l'école. Je veux savoir qu'un service est tombé avant que quelqu'un ne m'appelle.</p></article>
+      <article class="rv"><b>03</b><h3>Je sauvegarde, puis je teste</h3><p>Une sauvegarde chaque nuit, un instantané avant chaque manipulation risquée. Une sauvegarde jamais restaurée ne compte pas.</p></article>
+      <article class="rv"><b>04</b><h3>Je donne le minimum</h3><p>Comptes nominatifs, clés SSH plutôt que mots de passe, droits par groupe. Chacun a accès à ce dont il a besoin, rien de plus.</p></article>
+    </div>
+  </section>
+
+  <!-- PROJETS -->
+  <section class="bloc projets" id="projets">
+    <div class="bloc-tete">
+      <span class="etiq rv">07 · Projets</span>
+      <h2 class="rv">Ce que j'ai construit</h2>
+      <p class="intro rv">Ouvrez une fiche pour voir mon rôle, les outils et le résultat.</p>
+    </div>
+    <div class="lignes">
+      <details class="projet rv">
+        <summary><span class="etiq">01</span><h3>Home lab</h3><span class="etiq">2025 →</span><span class="plus" aria-hidden="true"></span></summary>
+        <div class="fiche">
+          <div><span class="etiq">Mon rôle</span><p>Tout : récupérer le PC, installer l'hyperviseur, découper le réseau, monter chaque service, le superviser et le sauvegarder.</p></div>
+          <div><span class="etiq">Outils</span><p>Proxmox VE, LXC, DD-WRT, AdGuard Home, Uptime Kuma, Proxmox Backup Server, Caddy, GLPI, pfSense, Windows Server, Tailscale</p></div>
+          <div><span class="etiq">Résultat</span><p>11 machines dans un VLAN isolé, des noms en HTTPS, une sauvegarde chaque nuit et une alerte dès qu'un service tombe.</p></div>
+        </div>
+      </details>
+      <details class="projet rv">
+        <summary><span class="etiq">02</span><h3>Supervision maison</h3><span class="etiq">2025</span><span class="plus" aria-hidden="true"></span></summary>
+        <div class="fiche">
+          <div><span class="etiq">Mon rôle</span><p>Concevoir et écrire une application web pour piloter mon lab depuis un seul écran.</p></div>
+          <div><span class="etiq">Outils</span><p>Application web et API maison sur Proxmox, Anime.js, HTTPS interne</p></div>
+          <div><span class="etiq">Résultat</span><p>État en direct toutes les 5 secondes, historique sur 24 h et 7 jours, journaux, mises à jour, et actions sur les machines avec confirmation obligatoire.</p></div>
+        </div>
+      </details>
+      <details class="projet rv">
+        <summary><span class="etiq">03</span><h3>Infra d'entreprise</h3><span class="etiq">École</span><span class="plus" aria-hidden="true"></span></summary>
+        <div class="fiche">
+          <div><span class="etiq">Mon rôle</span><p>Monter et administrer l'informatique d'une entreprise fictive, de l'annuaire au pare-feu.</p></div>
+          <div><span class="etiq">Outils</span><p>Proxmox, 2 contrôleurs Active Directory, DNS, DHCP, GLPI, Zabbix, FOG, XiVO, UniFi, Artica, pfSense</p></div>
+          <div><span class="etiq">Résultat</span><p>10 machines dans un domaine, administrées à distance par clés SSH, avec une procédure écrite pour chaque service.</p></div>
+        </div>
+      </details>
+      <details class="projet rv">
+        <summary><span class="etiq">04</span><h3>Boîte à outils chiffrée</h3><span class="etiq">AES-256</span><span class="plus" aria-hidden="true"></span></summary>
+        <div class="fiche">
+          <div><span class="etiq">Mon rôle</span><p>Créer un espace privé dans une page web statique, sans serveur, déchiffré seulement avec un code.</p></div>
+          <div><span class="etiq">Outils</span><p>WebCrypto, PBKDF2 (600 000 itérations), AES-256-GCM, Python pour le chiffrement</p></div>
+          <div><span class="etiq">Résultat</span><p>Des générateurs de scripts PowerShell, Cisco et Bash, à remplir puis copier, sans aucun secret stocké.</p></div>
+        </div>
+      </details>
+      <details class="projet rv">
+        <summary><span class="etiq">05</span><h3>Agents encadrés</h3><span class="etiq">IA</span><span class="plus" aria-hidden="true"></span></summary>
+        <div class="fiche">
+          <div><span class="etiq">Mon rôle</span><p>Mettre des agents d'IA au travail sur mes serveurs et mes projets, sans jamais leur confier un secret.</p></div>
+          <div><span class="etiq">Outils</span><p>Claude Code, Codex, Gemini, Obsidian, scripts branchés sur les événements de l'agent, SSH par clé dédiée</p></div>
+          <div><span class="etiq">Résultat</span><p>Des règles lues avant chaque action, un journal tenu à jour tout seul, un second avis en lecture seule. L'IA exécute, je décide.</p></div>
+        </div>
+      </details>
+      <details class="projet rv">
+        <summary><span class="etiq">06</span><h3>Phocelia</h3><span class="etiq">2026 →</span><span class="plus" aria-hidden="true"></span></summary>
+        <div class="fiche">
+          <div><span class="etiq">Mon rôle</span><p>Cofondateur : l'offre infrastructure et sécurité, et le site de l'entreprise.</p></div>
+          <div><span class="etiq">Outils</span><p>Three.js, HTML et CSS à la main, hébergement OVHcloud, référencement</p></div>
+          <div><span class="etiq">Résultat</span><p>Un site en ligne avec une maquette 3D, des pages de services et une démonstration en direct. <a class="souligne" href="https://www.phocelia.fr" target="_blank" rel="noopener">phocelia.fr ↗</a></p></div>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- TERMINAL -->
+  <section class="bloc terminal-bloc" id="terminal">
+    <div class="bloc-tete">
+      <span class="etiq rv">08 · Terminal</span>
+      <h2 class="rv">Posez la question</h2>
+      <p class="intro rv">Un vrai prompt, de vraies réponses. Tapez une commande, ou choisissez-la dans la liste.</p>
+    </div>
+    <div class="terminal rv" id="terminalBoite">
+      <div class="terminal-zone">
+        <div class="terminal-corps" id="terminalSortie" aria-live="polite"></div>
+        <form class="terminal-ligne" id="terminalForm" autocomplete="off">
+          <label for="terminalEntree">nael@pve:~$</label>
+          <input id="terminalEntree" spellcheck="false" autocapitalize="off" autocorrect="off" enterkeyhint="send" aria-label="Commande" placeholder="tapez une commande">
+        </form>
+      </div>
+      <aside class="terminal-index" id="terminalRaccourcis" aria-label="Commandes disponibles">
+        <span class="etiq">Commandes</span>
+        <button type="button" data-cmd="whoami"><b>whoami</b><span>qui je suis</span></button>
+        <button type="button" data-cmd="lab"><b>lab</b><span>mes machines</span></button>
+        <button type="button" data-cmd="skills"><b>skills</b><span>ce que je sais faire</span></button>
+        <button type="button" data-cmd="ai"><b>ai</b><span>mon travail avec l'IA</span></button>
+        <button type="button" data-cmd="uptime"><b>uptime</b><span>depuis quand</span></button>
+        <button type="button" data-cmd="ping nael"><b>ping nael</b><span>suis-je disponible ?</span></button>
+        <button type="button" data-cmd="contact"><b>contact</b><span>me joindre</span></button>
+      </aside>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="bloc contact" id="contact">
+    <div>
+      <span class="etiq rv">09 · Contact</span>
+      <p class="rv" style="font-size:20px;max-width:40ch;margin:24px 0 40px">Un poste, une alternance, un projet ou une question sur mon lab : écrivez-moi.</p>
+      <a class="mail rv" href="mailto:talbinael10@gmail.com">talbinael10@gmail.com</a>
+      <div class="reseaux rv">
+        <a href="https://www.linkedin.com/in/nael-talbi" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/WazapCMD" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+    <div class="pied"><span>Nael Talbi · Marseille</span><span>Conçu et codé à la main · Three.js · aucun traceur</span></div>
+  </section>
+
+</main>
+
+<script type="module" src="app.js?v=17"></script>
+</body>
+</html>
