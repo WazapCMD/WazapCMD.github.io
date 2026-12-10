@@ -507,3 +507,9 @@ body { overflow-x: clip; }
   .lab .avance button::before { top: 19px; }
   .socle a.ouvrir { padding: 10px 0; margin-top: -4px; }
 }
+/* téléphone : le fond du panneau va d'un bord à l'autre et jusqu'en bas, la baie ne dépasse plus à côté du texte */
+@media (max-width: 900px) and (orientation: portrait), (max-width: 600px) {
+  .lab .panneaux { isolation: isolate; }
+  .lab .panneaux::before { content: ""; position: absolute; z-index: -1; top: 0; bottom: -100px; left: -50vw; right: -50vw; background: var(--fond); }
+  .lab .avance { z-index: 2; }
+}
