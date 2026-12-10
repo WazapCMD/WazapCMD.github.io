@@ -1,5 +1,5 @@
 // Portfolio perso : visite du lab (défilement épinglé), horloge, apparitions, aperçus des projets.
-import { creerLab } from './lab3d.js?v=25';
+import { creerLab } from './lab3d.js?v=27';
 
 // Les machines du lab, de haut en bas de la baie, et ce que chacune raconte.
 const UNITES = [
@@ -61,7 +61,8 @@ UNITES.forEach((u, i) => {
 });
 const lesPanneaux = [...panneaux.children];
 const lesBoutons = [...avance.children];
-piste.style.height = `${(UNITES.length + 1) * 85}svh`;
+const tel = matchMedia('(max-width: 900px)').matches;
+piste.style.height = `${(UNITES.length + 1) * (tel ? 42 : 52)}svh`; // ~½ écran par machine : visite plus courte
 
 // La 3D (repli sur le schéma si WebGL est absent)
 let lab = null;
