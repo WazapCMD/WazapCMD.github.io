@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=24">
+<link rel="stylesheet" href="style.css?v=26">
 </head>
 <body>
 
@@ -80,7 +80,7 @@
       <p class="intro rv">Le même lab, vu d'en haut. Trois réseaux séparés, un seul point d'entrée, et rien d'ouvert sur Internet.</p>
     </div>
     <div class="schema rv" data-schema>
-      <svg viewBox="0 0 1200 600" role="img" aria-label="Schéma du home lab : Internet, box, routeur DD-WRT, réseau de la maison, VLAN isolé avec l'hyperviseur Proxmox et ses machines, pfSense et son réseau de test, accès distant par Tailscale, alertes vers Discord">
+      <svg class="bureau" viewBox="0 0 1200 600" role="img" aria-label="Schéma du home lab : Internet, box, routeur DD-WRT, réseau de la maison, VLAN isolé avec l'hyperviseur Proxmox et ses machines, pfSense et son réseau de test, accès distant par Tailscale, alertes vers Discord">
         <g class="liens">
           <path id="l-net" d="M150 300 H215"/>
           <path id="l-box" d="M335 300 H385"/>
@@ -130,6 +130,11 @@
           <rect width="9" height="9" x="-4.5" y="-4.5"><animateMotion dur="3.6s" begin=".8s" repeatCount="indefinite"><mpath href="#l-ts"/></animateMotion></rect>
         </g>
       </svg>
+      <svg class="mobile" viewBox="0 0 400 880" role="img" aria-label="Schéma du home lab, version verticale">
+        <g class="liens"><path id="mr-net" d="M200 54 V90"/><path id="mr-box" d="M200 134 V170"/><path id="mr-maison" d="M200 226 V260"/><path id="mr-vlan" d="M120 198 H6 V420 H20"/><path id="mr-pfs" d="M206 602 V630"/><path id="mr-pbs" d="M380 472 H388 V757 H368"/><path id="mr-ts" d="M105 824 V800" class="pointille"/><path id="mr-kuma" d="M295 824 V800" class="pointille"/></g>
+        <g class="noeuds"><g><rect x="130" y="10" width="140" height="44"/><text x="200.0" y="36.5">INTERNET</text></g><g><rect x="130" y="90" width="140" height="44"/><text x="200.0" y="116.5">BOX FAI</text></g><g class="fort"><rect x="120" y="170" width="160" height="56"/><text x="200.0" y="196.0">ROUTEUR</text><text x="200.0" y="212.0" class="petit">DD-WRT · VLAN</text></g><g class="zone"><rect x="10" y="260" width="380" height="104"/><text x="22" y="280" class="titre-zone">RÉSEAU DE LA MAISON</text></g><g><rect x="24" y="292" width="170" height="52"/><text x="109.0" y="322.5">PC WINDOWS</text></g><g><rect x="206" y="292" width="170" height="52"/><text x="291.0" y="322.5">MACBOOK</text></g><g class="zone"><rect x="10" y="390" width="380" height="410"/><text x="22" y="410" class="titre-zone">VLAN 2 · ISOLÉ</text></g><g class="hote"><rect x="20" y="420" width="360" height="370"/><text x="32" y="440" class="titre-zone">PROXMOX VE · OPTIPLEX</text></g><g><rect x="32" y="450" width="108" height="44"/><text x="86.0" y="476.5">ADGUARD</text></g><g><rect x="152" y="450" width="108" height="44"/><text x="206.0" y="476.5">KUMA</text></g><g><rect x="272" y="450" width="108" height="44"/><text x="326.0" y="476.5">PBS</text></g><g><rect x="32" y="504" width="108" height="44"/><text x="86.0" y="530.5">PROXY</text></g><g><rect x="152" y="504" width="108" height="44"/><text x="206.0" y="530.5">PORTAIL</text></g><g><rect x="272" y="504" width="108" height="44"/><text x="326.0" y="530.5">DC01</text></g><g><rect x="32" y="558" width="108" height="44"/><text x="86.0" y="584.5">GLPI</text></g><g class="fort"><rect x="152" y="558" width="108" height="44"/><text x="206.0" y="584.5">PFSENSE</text></g><g class="zone"><rect x="32" y="630" width="336" height="94"/><text x="44" y="650" class="titre-zone">LAN DE TEST</text></g><g><rect x="48" y="660" width="148" height="48"/><text x="122.0" y="688.5">DEBIAN</text></g><g><rect x="204" y="660" width="148" height="48"/><text x="278.0" y="688.5">WIN 11</text></g><g><rect x="32" y="740" width="160" height="34"/><text x="112.0" y="761.5">SSD · SYSTÈMES</text></g><g><rect x="208" y="740" width="160" height="34"/><text x="288.0" y="761.5">NVME · SAUVEGARDES</text></g><g><rect x="20" y="824" width="170" height="52"/><text x="105.0" y="848.0">DEHORS</text><text x="105.0" y="864.0" class="petit">TAILSCALE</text></g><g><rect x="210" y="824" width="170" height="52"/><text x="295.0" y="848.0">DISCORD</text><text x="295.0" y="864.0" class="petit">alertes</text></g></g>
+        <g class="paquets"><rect width="9" height="9" x="-4.5" y="-4.5"><animateMotion dur="2.4s" begin="0s" repeatCount="indefinite"><mpath href="#mr-net"/></animateMotion></rect><rect width="9" height="9" x="-4.5" y="-4.5"><animateMotion dur="2s" begin=".5s" repeatCount="indefinite"><mpath href="#mr-box"/></animateMotion></rect><rect width="9" height="9" x="-4.5" y="-4.5"><animateMotion dur="2s" begin=".2s" repeatCount="indefinite"><mpath href="#mr-maison"/></animateMotion></rect><rect width="9" height="9" x="-4.5" y="-4.5"><animateMotion dur="3.4s" begin=".8s" repeatCount="indefinite"><mpath href="#mr-vlan"/></animateMotion></rect><rect width="9" height="9" x="-4.5" y="-4.5"><animateMotion dur="1.8s" begin=".4s" repeatCount="indefinite"><mpath href="#mr-pfs"/></animateMotion></rect><rect width="9" height="9" x="-4.5" y="-4.5"><animateMotion dur="3.6s" begin="1.2s" repeatCount="indefinite"><mpath href="#mr-pbs"/></animateMotion></rect><rect width="9" height="9" x="-4.5" y="-4.5"><animateMotion dur="2s" begin=".6s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#mr-ts"/></animateMotion></rect><rect width="9" height="9" x="-4.5" y="-4.5"><animateMotion dur="2s" begin="1.4s" repeatCount="indefinite"><mpath href="#mr-kuma"/></animateMotion></rect></g>
+      </svg>
       <div class="legende etiq"><span><i class="l-plein"></i>liaison réseau</span><span><i class="l-point"></i>tunnel ou alerte</span><span><i class="l-paquet"></i>trafic</span><span>Adresses volontairement masquées</span></div>
     </div>
   </section>
@@ -160,7 +165,7 @@
       <p class="intro rv">J'utilise des agents d'IA tous les jours, sur mes serveurs comme dans mon entreprise. Pas pour aller plus vite à tout prix : pour faire plus, sans baisser la garde.</p>
     </div>
     <div class="schema schema-ia rv" data-schema>
-      <svg viewBox="0 0 1200 340" role="img" aria-label="Boucle de travail avec un agent IA : ma demande, l'agent, ses règles, les machines par SSH, le journal, puis ma relecture ; un second modèle donne un avis en lecture seule">
+      <svg class="bureau" viewBox="0 0 1200 340" role="img" aria-label="Boucle de travail avec un agent IA : ma demande, l'agent, ses règles, les machines par SSH, le journal, puis ma relecture ; un second modèle donne un avis en lecture seule">
         <g class="liens">
           <path id="a1" d="M200 150 H290"/>
           <path id="a2" d="M470 150 H540"/>
@@ -186,6 +191,11 @@
           <rect width="9" height="9" x="-4.5" y="-4.5"><animateMotion dur="4s" begin="1.6s" repeatCount="indefinite"><mpath href="#a5"/></animateMotion></rect>
           <rect width="9" height="9" x="-4.5" y="-4.5"><animateMotion dur="2s" begin=".5s" repeatCount="indefinite"><mpath href="#a6"/></animateMotion></rect>
         </g>
+      </svg>
+      <svg class="mobile" viewBox="0 0 400 520" role="img" aria-label="Boucle de travail avec un agent IA, version verticale">
+        <g class="liens"><path id="ma1" d="M120 70 V110"/><path id="ma2" d="M120 170 V210"/><path id="ma3" d="M120 306 V346"/><path id="ma4" d="M120 406 V446"/><path id="ma5" d="M220 476 H352 C 380 476 384 470 384 440 V70 C 384 44 380 40 352 40 H220"/><path id="ma6" d="M220 140 H246" class="pointille"/></g>
+        <g class="noeuds"><g class="fort"><rect x="20" y="10" width="200" height="60"/><text x="120.0" y="38.0">MOI</text><text x="120.0" y="54.0" class="petit">la demande</text></g><g><rect x="20" y="110" width="200" height="60"/><text x="120.0" y="138.0">L'AGENT</text><text x="120.0" y="154.0" class="petit">Claude Code · Codex</text></g><g class="fort"><rect x="20" y="210" width="200" height="96"/><text x="120" y="236">LES RÈGLES</text><text x="120" y="256" class="petit">jamais de mot de passe</text><text x="120" y="273" class="petit">instantané avant d'agir</text><text x="120" y="290" class="petit">une étape, un contrôle</text></g><g><rect x="20" y="346" width="200" height="60"/><text x="120.0" y="374.0">LES MACHINES</text><text x="120.0" y="390.0" class="petit">SSH par clé</text></g><g><rect x="20" y="446" width="200" height="60"/><text x="120.0" y="474.0">LE JOURNAL</text><text x="120.0" y="490.0" class="petit">doc + Obsidian</text></g><g><rect x="246" y="112" width="124" height="56"/><text x="308.0" y="138.0">2e AVIS</text><text x="308.0" y="154.0" class="petit">lecture seule</text></g><text x="372" y="292" class="petit note" style="text-anchor:end">je relis,</text><text x="372" y="308" class="petit note" style="text-anchor:end">je valide</text></g>
+        <g class="paquets"><rect width="9" height="9" x="-4.5" y="-4.5"><animateMotion dur="1.4s" begin="0s" repeatCount="indefinite"><mpath href="#ma1"/></animateMotion></rect><rect width="9" height="9" x="-4.5" y="-4.5"><animateMotion dur="1.4s" begin=".35s" repeatCount="indefinite"><mpath href="#ma2"/></animateMotion></rect><rect width="9" height="9" x="-4.5" y="-4.5"><animateMotion dur="1.4s" begin=".7s" repeatCount="indefinite"><mpath href="#ma3"/></animateMotion></rect><rect width="9" height="9" x="-4.5" y="-4.5"><animateMotion dur="1.4s" begin="1.05s" repeatCount="indefinite"><mpath href="#ma4"/></animateMotion></rect><rect width="9" height="9" x="-4.5" y="-4.5"><animateMotion dur="4s" begin="1.4s" repeatCount="indefinite"><mpath href="#ma5"/></animateMotion></rect><rect width="9" height="9" x="-4.5" y="-4.5"><animateMotion dur="1.6s" begin=".5s" repeatCount="indefinite"><mpath href="#ma6"/></animateMotion></rect></g>
       </svg>
     </div>
     <div class="cartes-ia">
@@ -380,6 +390,6 @@
 
 </main>
 
-<script type="module" src="app.js?v=22"></script>
+<script type="module" src="app.js?v=26"></script>
 </body>
 </html>

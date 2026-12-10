@@ -1,5 +1,5 @@
 // Portfolio perso : visite du lab (défilement épinglé), horloge, apparitions, aperçus des projets.
-import { creerLab } from './lab3d.js?v=22';
+import { creerLab } from './lab3d.js?v=25';
 
 // Les machines du lab, de haut en bas de la baie, et ce que chacune raconte.
 const UNITES = [
@@ -123,7 +123,7 @@ document.querySelectorAll('.bloc-tete h2').forEach(h => {
   h.innerHTML = h.textContent.trim().split(/\s+/).map((m, i) => `<span class="mot"><span style="transition-delay:${i * 0.07}s">${m}</span></span>`).join(' ');
 });
 // Schémas : longueur de chaque trait pour le dessiner au défilement
-document.querySelectorAll('[data-schema] .liens path').forEach(p => p.style.setProperty('--l', Math.ceil(p.getTotalLength())));
+document.querySelectorAll('[data-schema] .liens path').forEach(p => { let l = 0; try { l = p.getTotalLength(); } catch (e) {} p.style.setProperty('--l', Math.ceil(l) || 2000); });
 // Chiffres qui défilent jusqu'à leur valeur
 document.querySelectorAll('.chiffres b').forEach(b => {
   const t = b.textContent;

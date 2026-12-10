@@ -513,3 +513,13 @@ body { overflow-x: clip; }
   .lab .panneaux::before { content: ""; position: absolute; z-index: -1; top: 0; bottom: -100px; left: -50vw; right: -50vw; background: var(--fond); }
   .lab .avance { z-index: 2; }
 }
+
+/* ===== v8 : schémas verticaux sur téléphone (plus de glissement horizontal) ===== */
+.schema svg.mobile { display: none; }
+@media (max-width: 900px) {
+  .schema { overflow: visible; }
+  .schema::before { display: none; }
+  .schema svg.bureau { display: none; }
+  .schema svg.mobile { display: block; min-width: 0; width: 100%; max-width: 460px; margin: 0 auto; }
+  .schema-ia svg.mobile { min-width: 0; }
+}
