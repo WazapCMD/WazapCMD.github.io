@@ -486,3 +486,24 @@ body { overflow-x: clip; }
   .diplome.vierge .tampon { top: auto; bottom: -14px; right: 10px; font-size: 15px; padding: 6px 10px 4px; border-width: 2px; }
   .jauge { margin-top: 12px; }
 }
+
+/* ===== v7 : accueil sur téléphone — nom en haut, baie au milieu, socle en bas ===== */
+@media (max-width: 900px) and (orientation: portrait), (max-width: 600px) {
+  .accueil { grid-template-rows: auto 1fr auto; }
+  .geant { align-self: start; margin: 84px 0 0; z-index: 4; font-size: clamp(54px, 17vw, 130px); }
+  .socle { grid-row: 3; align-self: end; background: var(--fond); margin-bottom: 0; padding-bottom: 22px; }
+  .socle p { font-size: 14px; }
+}
+@media (max-width: 900px) and (max-height: 720px) and (orientation: portrait) {
+  .geant { margin-top: 70px; font-size: clamp(48px, 15vw, 90px); }
+  .socle > div { padding-top: 9px; }
+  .socle > div:nth-child(n+3) { margin-top: 6px; }
+  .socle p { font-size: 13px; line-height: 1.32; margin-top: 3px; }
+  .socle { padding-bottom: 14px; }
+}
+/* zones tactiles d'au moins 40 px sur écran tactile */
+@media (pointer: coarse) {
+  .lab .avance button { height: 40px; }
+  .lab .avance button::before { top: 19px; }
+  .socle a.ouvrir { padding: 10px 0; margin-top: -4px; }
+}

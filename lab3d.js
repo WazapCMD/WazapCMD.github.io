@@ -166,7 +166,7 @@ export function creerLab(canvas, unites) {
   });
 
   // ---- caméra et état ----
-  const etat = { mode: 'accueil', actif: -1, decalX: 1.4, souris: { x: 0, y: 0 }, t: 0 };
+  const etat = { mode: 'accueil', actif: -1, decalX: 1.4, zone: null, souris: { x: 0, y: 0 }, t: 0 };
   const visee = new THREE.Vector3(0, H / 2, 0);
   const viseeCible = visee.clone();
   const pos = new THREE.Vector3(9, 5, 12);
@@ -188,8 +188,15 @@ export function creerLab(canvas, unites) {
     const dx = etat.etroit ? 0 : etat.decalX;
     if (etat.mode === 'accueil' || etat.actif < 0) {
       const dh = etat.etroit ? 0 : 4.2; // sur ordinateur, la baie se range à droite du nom
+      // sur téléphone : la baie, plus petite, se loge entre le nom (en haut) et le socle (en bas)
+      let recul = 15.5;
+      if (etat.etroit && etat.zone) {
+        // distance pour que la baie occupe ~80 % de la hauteur libre
+        const f = Math.max(etat.zone.bas - etat.zone.haut, 0.2) * 0.88;
+        recul = (H * 1.2) / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * f);
+      } else if (etat.etroit) recul = 17;
       viseeCible.set(-dh, H / 2 + 0.25, 0);
-      posCible.set(-dh, H / 2 + 2.2, etat.etroit ? 17 : 15.5);
+      posCible.set(-dh, H / 2 + (etat.etroit ? 1.2 : 2.2), recul);
       angleCible = -0.6 + etat.souris.x * 0.25;
     } else {
       const b = blocs[etat.actif];
@@ -226,6 +233,12 @@ export function creerLab(canvas, unites) {
     const r = Math.hypot(pos.z, 0.0001);
     camera.position.set(visee.x + Math.sin(angle) * r, pos.y - etat.souris.y * 0.6, Math.cos(angle) * r);
     camera.lookAt(visee);
+    const cibleY = (etat.etroit && etat.zone && etat.mode === 'accueil') ? (0.5 - (etat.zone.haut + etat.zone.bas) / 2) : 0;
+    vueY += (cibleY - vueY) * k;
+    if (Math.abs(vueY) > 0.001) {
+      const w = canvas.clientWidth, h = canvas.clientHeight;
+      camera.setViewOffset(w, h, 0, vueY * h, w, h);
+    } else if (camera.view && camera.view.enabled) camera.clearViewOffset();
     blocs.forEach(b => {
       b.sortie += (b.cible - b.sortie) * k;
       b.g.position.z = b.sortie;
@@ -247,7 +260,7 @@ export function creerLab(canvas, unites) {
     calme = visee.distanceToSquared(viseeCible) < 1e-4 && pos.distanceToSquared(posCible) < 1e-4 && blocs.every(b => Math.abs(b.cible - b.sortie) < 1e-3);
     renderer.render(scene, camera);
   }
-  let calme = false, niveau = 0;
+  let calme = false, niveau = 0, vueY = 0;
   const mesure = { n: 0, t: 0 };
   requestAnimationFrame(boucle);
   let pauseScroll = false;
@@ -257,6 +270,8 @@ export function creerLab(canvas, unites) {
   });
 
   return {
+    // zone libre de l'accueil sur téléphone, en fractions de la hauteur d'écran
+    zone(haut, bas) { etat.zone = { haut, bas }; },
     accueil() { etat.mode = 'accueil'; etat.actif = -1; },
     unite(i) { etat.mode = 'lab'; etat.actif = i; },
     pause(p) {

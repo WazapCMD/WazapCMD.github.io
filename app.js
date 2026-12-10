@@ -1,5 +1,5 @@
 // Portfolio perso : visite du lab (défilement épinglé), horloge, apparitions, aperçus des projets.
-import { creerLab } from './lab3d.js?v=8';
+import { creerLab } from './lab3d.js?v=22';
 
 // Les machines du lab, de haut en bas de la baie, et ce que chacune raconte.
 const UNITES = [
@@ -67,6 +67,17 @@ piste.style.height = `${(UNITES.length + 1) * 85}svh`;
 let lab = null;
 await Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 1500))]); // étiquettes en JetBrains Mono
 try { lab = creerLab(toile, UNITES); } catch (e) { console.warn(e); }
+// Accueil sur téléphone : la baie se loge entre le nom et le socle
+function mesurerZone() {
+  if (!lab) return;
+  const g = document.querySelector('.geant').getBoundingClientRect();
+  const so = document.querySelector('.socle').getBoundingClientRect();
+  const h = innerHeight;
+  lab.zone((g.bottom + 12) / h, (so.top - 8) / h);
+}
+document.fonts.ready.then(mesurerZone);
+addEventListener('resize', mesurerZone);
+mesurerZone();
 if (!lab) document.body.classList.add('sans-3d');
 
 // Position du défilement → étape du lab
