@@ -142,6 +142,7 @@ const COMMANDES = {
   whoami     qui je suis
   lab        les machines de mon home lab
   skills     ce que je sais faire
+  cv         télécharger mon CV
   ai         comment je travaille avec l'IA
   uptime     depuis quand je fais ça
   ping nael  suis-je disponible ?
@@ -174,6 +175,7 @@ règles     aucun secret, instantané avant d'agir, une étape puis un contrôle
 mémoire    second cerveau Obsidian, journal tenu à chaque tâche
 formation  Phocelia : former les équipes, automatiser les PME
 certifs    Google Gemini Student et Educator`,
+  cv: () => { setTimeout(() => { const a = document.createElement('a'); a.href = 'CV_Nael_Talbi.pdf'; a.download = ''; a.click(); }, 400); return 'Téléchargement de CV_Nael_Talbi.pdf…'; },
   contact: () => `e-mail    talbinael10@gmail.com
 linkedin  linkedin.com/in/nael-talbi
 github    github.com/WazapCMD`,
