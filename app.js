@@ -329,3 +329,16 @@ document.querySelectorAll('[data-schema] svg').forEach(svg => {
     scene.addEventListener('pointerleave', () => { incl = { x: 0, y: 0 }; scene.classList.remove('survol'); });
   }
 }
+
+// Adresse mail : taille calculée pour remplir exactement la largeur, sur une seule ligne
+const mail = document.querySelector('.contact .mail');
+if (mail) {
+  const ajuster = () => {
+    mail.style.fontSize = '100px';
+    const dispo = mail.parentElement.clientWidth - parseFloat(getComputedStyle(mail.parentElement).paddingLeft) - parseFloat(getComputedStyle(mail.parentElement).paddingRight);
+    mail.style.fontSize = Math.min(128, Math.floor(100 * dispo / mail.scrollWidth * 0.98)) + 'px';
+  };
+  ajuster();
+  document.fonts?.ready.then(ajuster);
+  addEventListener('resize', ajuster);
+}

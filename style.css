@@ -535,3 +535,6 @@ html { scroll-behavior: smooth; }
   .lab .titre-lab { z-index: 3; background: var(--fond); box-shadow: 0 0 0 100vmax var(--fond); clip-path: inset(-8px -100vmax); }
 }
 .bloc { scroll-margin-top: 56px; }
+
+/* ===== v10 : l'adresse mail tient sur une ligne, à la largeur du bloc ===== */
+.contact .mail { white-space: nowrap; word-break: normal; max-width: 100%; }
