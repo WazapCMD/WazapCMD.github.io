@@ -120,10 +120,11 @@ export function creerLab(canvas, unites) {
       });
 
       // détail de façade selon le type
-      if (u.type === 'routeur') {
-        for (let k = 0; k < 5; k++) { // ports réseau
+      if (u.type === 'routeur' || u.type === 'switch') {
+        const nbP = u.type === 'switch' ? 8 : 5;
+        for (let k = 0; k < nbP; k++) { // ports réseau
           const p = new THREE.Mesh(new THREE.BoxGeometry(0.075, 0.06, 0.02), trou);
-          p.position.set(0.25 + k * 0.1, 0, zF); g.add(p);
+          p.position.set((u.type === 'switch' ? 0.05 : 0.25) + k * 0.1, 0, zF); g.add(p);
         }
       } else if (u.type === 'hote') {
         for (let r = 0; r < 4; r++) for (let k = 0; k < 14; k++) { // grille d'aération

@@ -1,5 +1,5 @@
 // Portfolio perso : visite du lab (défilement épinglé), horloge, apparitions, aperçus des projets.
-import { creerLab } from './lab3d.js?v=31';
+import { creerLab } from './lab3d.js?v=33';
 
 // Infra précédente (jusqu'au 15/12/2026), de haut en bas de la baie.
 const ANCIENNE = [
@@ -51,9 +51,40 @@ const remplacer = { '107  DC01': {
 const ACTUELLE = ANCIENNE.map(u => remplacer[u.code] || u).map(u => u.code === '103  SRV-KUMA'
   ? { ...u, texte: "Uptime Kuma surveille chaque service, dont GLPI, pfSense et mes agents IA. Si l'un tombe, je reçois une alerte sur Discord avec un message que j'ai mis en forme." }
   : u);
+// Infra de l'été 2026 : pfSense, Docker et une médiathèque automatisée (12 U, comme les autres baies).
+const ETE = [
+  { code: 'FW  PFSENSE', sous: 'pare-feu · routeur · VLAN', u: 1, type: 'routeur',
+    titre: 'Le pare-feu', tags: ['pfSense', 'VLAN', 'filtrage'],
+    texte: "pfSense en tête de réseau : routage, règles de filtrage et un VLAN pour le lab, séparé de mes appareils personnels." },
+  { code: 'SW  GS308EP', sous: 'switch administrable · trunk', u: 1, type: 'switch',
+    titre: 'Le switch', tags: ['Netgear GS308EP', 'VLAN', 'trunk 802.1Q'],
+    texte: "Un switch Netgear administrable : les VLAN partent en trunk jusqu'à l'hyperviseur, chaque port a son réseau." },
+  { code: 'PVE  PROXMOX VE', sous: 'hyperviseur', u: 2, type: 'hote',
+    titre: "L'hyperviseur", tags: ['Proxmox VE', 'VM', 'LXC'],
+    texte: "Déjà Proxmox : chaque service tourne à part, je peux en casser un sans toucher aux autres." },
+  { code: 'DNS  ADGUARD', sous: 'DNS filtrant', u: 1,
+    titre: 'Le DNS', tags: ['AdGuard Home', 'DNS', 'Tailscale'],
+    texte: "AdGuard Home filtre la publicité et les traqueurs pour tout le réseau. Tailscale me donne accès au lab depuis l'extérieur." },
+  { code: 'MON  KUMA', sous: 'supervision', u: 1,
+    titre: 'La supervision', tags: ['Uptime Kuma', 'disponibilité'],
+    texte: "Ma première supervision : Uptime Kuma vérifie que chaque service répond et me prévient quand l'un tombe." },
+  { code: 'CLOUD  NEXTCLOUD', sous: 'cloud privé', u: 2,
+    titre: 'Mon cloud privé', tags: ['Nextcloud', 'stockage', 'auto-hébergement'],
+    texte: "Nextcloud à la place de Google Drive : mes fichiers restent chez moi et je les retrouve partout." },
+  { code: 'DOCKER  JELLYFIN', sous: 'médiathèque · Docker', u: 2,
+    titre: 'La médiathèque', tags: ['Docker', 'Jellyfin', 'streaming'],
+    texte: "Jellyfin dans Docker : une médiathèque à moi, en streaming sur la télé, le téléphone et l'ordinateur." },
+  { code: 'DOCKER  RADARR', sous: 'automatisation · films', u: 1,
+    titre: "L'automatisation (films)", tags: ['Radarr', 'Docker Compose', 'automatisation'],
+    texte: "Radarr automatise la partie films de la médiathèque : il range, renomme et met à jour la bibliothèque Jellyfin tout seul." },
+  { code: 'DOCKER  SONARR', sous: 'automatisation · séries', u: 1,
+    titre: "L'automatisation (séries)", tags: ['Sonarr', 'Docker Compose', 'automatisation'],
+    texte: "Sonarr fait la même chose pour les séries, épisode par épisode. Tout l'ensemble se relance avec un seul fichier Docker Compose." },
+];
 const INFRAS = [
   { nom: 'Infra à jour', unites: ACTUELLE },
   { nom: 'Infra précédente', unites: ANCIENNE },
+  { nom: 'Infra été 2026', unites: ETE },
 ];
 let infra = 0;
 let UNITES = INFRAS[0].unites;
@@ -380,9 +411,11 @@ function changerInfra(n) {
   remplirPanneaux();
   etape = -2; majDefilement();
   nomInfra.textContent = INFRAS[n].nom;
-  document.getElementById('lab').classList.toggle('ancienne', n === 1);
+  document.getElementById('lab').classList.toggle('ancienne', n > 0);
   flecheSuiv.hidden = n === INFRAS.length - 1;
   flechePrec.hidden = n === 0;
+  if (n < INFRAS.length - 1) { flecheSuiv.querySelector('span').textContent = INFRAS[n + 1].nom; flecheSuiv.setAttribute('aria-label', `Voir : ${INFRAS[n + 1].nom}`); }
+  if (n > 0) { flechePrec.querySelector('span').textContent = INFRAS[n - 1].nom; flechePrec.setAttribute('aria-label', `Revenir : ${INFRAS[n - 1].nom}`); }
   if (lab) lab.changer(UNITES, dir);
 }
 flecheSuiv.addEventListener('click', () => changerInfra(infra + 1));
