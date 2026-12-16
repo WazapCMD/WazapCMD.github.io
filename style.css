@@ -538,3 +538,26 @@ html { scroll-behavior: smooth; }
 
 /* ===== v10 : l'adresse mail tient sur une ligne, à la largeur du bloc ===== */
 .contact .mail { white-space: nowrap; word-break: normal; max-width: 100%; }
+
+/* ===== v11 : deux baies (infra à jour / infra précédente) ===== */
+.lab .titre-lab b { font-weight: 600; }
+.infra-fleche { position: absolute; right: var(--marge); bottom: 64px; z-index: 4; display: flex; align-items: center; gap: 10px;
+  font: 500 12px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--encre);
+  background: var(--fond); border: 1px solid var(--encre); padding: 10px 14px; cursor: pointer; pointer-events: auto; transition: background .2s, color .2s; }
+.infra-fleche i { font-style: normal; font-size: 18px; line-height: 1; transition: transform .25s; }
+.infra-fleche.prec { right: auto; left: 50%; }
+.infra-fleche[hidden] { display: none; }
+@media (hover: hover) {
+  .infra-fleche:hover { background: var(--encre); color: var(--fond); }
+  .infra-fleche.suiv:hover i { transform: translateX(4px); }
+  .infra-fleche.prec:hover i { transform: translateX(-4px); }
+}
+.infra-fleche.suiv i { animation: pousse 2.4s ease-in-out infinite; }
+@keyframes pousse { 0%, 70%, 100% { transform: none; } 80% { transform: translateX(5px); } 90% { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .infra-fleche.suiv i { animation: none; } }
+/* téléphone : flèche ronde sur le bord droit de la baie, sans texte */
+@media (max-width: 900px) and (orientation: portrait), (max-width: 600px) {
+  .infra-fleche { top: 22svh; bottom: auto; padding: 0; width: 44px; height: 44px; justify-content: center; border-radius: 50%; }
+  .infra-fleche span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .infra-fleche.prec { left: var(--marge); }
+}

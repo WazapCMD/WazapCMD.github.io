@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=30">
+<link rel="stylesheet" href="style.css?v=32">
 </head>
 <body>
 
@@ -49,7 +49,7 @@
     <div class="socle">
       <div><span class="etiq">Métier</span><p>Systèmes, réseaux et IA appliquée, en formation</p></div>
       <div><span class="etiq">En ce moment</span><p>Alternant dans un groupe de 17 cliniques · cofondateur de Phocelia</p></div>
-      <div><span class="etiq">Terrain de jeu</span><p>Un home lab Proxmox de 11 machines, monté et supervisé chez moi</p></div>
+      <div><span class="etiq">Terrain de jeu</span><p>Un home lab Proxmox de 10 machines, monté et supervisé chez moi</p></div>
       <div><span class="etiq">Visite</span><p><a class="ouvrir" href="#lab">Ouvrir la baie <span>↓</span></a></p></div>
     </div>
   </section>
@@ -58,15 +58,17 @@
   <section class="lab" id="lab">
     <div class="piste" id="piste">
       <div class="colle">
-        <div class="titre-lab etiq"><span>Home lab · baie 01</span><span><span id="labCompteur">00 / 11</span><a class="passer" href="#plan">passer ↓</a></span></div>
+        <div class="titre-lab etiq"><span>Home lab · <b id="nomInfra">Infra à jour</b></span><span><span id="labCompteur">00 / 11</span><a class="passer" href="#plan">passer ↓</a></span></div>
         <div class="panneaux" id="panneaux"></div>
         <div class="avance" id="avance" aria-label="Étapes de la visite"></div>
+        <button class="infra-fleche suiv" id="infraSuiv" type="button" aria-label="Voir l'infra précédente"><span>Infra précédente</span><i>→</i></button>
+        <button class="infra-fleche prec" id="infraPrec" type="button" aria-label="Revenir à l'infra à jour" hidden><i>←</i><span>Infra à jour</span></button>
       </div>
     </div>
   </section>
 
   <div class="chiffres">
-    <div class="rv"><b>11</b><span class="etiq">conteneurs et VM</span></div>
+    <div class="rv"><b>10</b><span class="etiq">conteneurs et VM</span></div>
     <div class="rv"><b>3</b><span class="etiq">réseaux séparés</span></div>
     <div class="rv"><b>10</b><span class="etiq">services supervisés</span></div>
     <div class="rv"><b>02:00</b><span class="etiq">sauvegarde, chaque nuit</span></div>
@@ -107,12 +109,12 @@
           <g><rect x="800" y="300" width="100" height="52"/><text x="850" y="331">PBS</text></g>
           <g><rect x="910" y="300" width="100" height="52"/><text x="960" y="331">PROXY</text></g>
           <g><rect x="1020" y="300" width="110" height="52"/><text x="1075" y="331">PORTAIL</text></g>
-          <g><rect x="580" y="406" width="100" height="52"/><text x="630" y="437">DC01</text></g>
+          <g><rect x="580" y="406" width="100" height="52"/><text x="630" y="437">T3 CODE</text></g>
           <g><rect x="690" y="406" width="100" height="52"/><text x="740" y="437">GLPI</text></g>
           <g class="fort"><rect x="800" y="406" width="76" height="52"/><text x="838" y="437">PFSENSE</text></g>
           <g class="zone"><rect x="930" y="380" width="200" height="104"/><text x="942" y="400" class="titre-zone">LAN DE TEST</text></g>
-          <g><rect x="945" y="414" width="80" height="50"/><text x="985" y="444">DEBIAN</text></g>
-          <g><rect x="1035" y="414" width="82" height="50"/><text x="1076" y="444">WIN 11</text></g>
+          <g><rect x="945" y="414" width="172" height="50"/><text x="1031" y="444">DEBIAN</text></g>
+          
           <g><rect x="580" y="500" width="160" height="38"/><text x="660" y="524" class="petit">SSD · SYSTÈMES</text></g>
           <g><rect x="800" y="500" width="200" height="38"/><text x="900" y="524" class="petit">NVME · SAUVEGARDES</text></g>
 
@@ -132,7 +134,7 @@
       </svg>
       <svg class="mobile" viewBox="0 0 400 880" role="img" aria-label="Schéma du home lab, version verticale">
         <g class="liens"><path id="mr-net" d="M200 54 V90"/><path id="mr-box" d="M200 134 V170"/><path id="mr-maison" d="M200 226 V260"/><path id="mr-vlan" d="M120 198 H6 V420 H20"/><path id="mr-pfs" d="M206 602 V630"/><path id="mr-pbs" d="M380 472 H388 V757 H368"/><path id="mr-ts" d="M105 824 V800" class="pointille"/><path id="mr-kuma" d="M295 824 V800" class="pointille"/></g>
-        <g class="noeuds"><g><rect x="130" y="10" width="140" height="44"/><text x="200.0" y="36.5">INTERNET</text></g><g><rect x="130" y="90" width="140" height="44"/><text x="200.0" y="116.5">BOX FAI</text></g><g class="fort"><rect x="120" y="170" width="160" height="56"/><text x="200.0" y="196.0">ROUTEUR</text><text x="200.0" y="212.0" class="petit">DD-WRT · VLAN</text></g><g class="zone"><rect x="10" y="260" width="380" height="104"/><text x="22" y="280" class="titre-zone">RÉSEAU DE LA MAISON</text></g><g><rect x="24" y="292" width="170" height="52"/><text x="109.0" y="322.5">PC WINDOWS</text></g><g><rect x="206" y="292" width="170" height="52"/><text x="291.0" y="322.5">MACBOOK</text></g><g class="zone"><rect x="10" y="390" width="380" height="410"/><text x="22" y="410" class="titre-zone">VLAN 2 · ISOLÉ</text></g><g class="hote"><rect x="20" y="420" width="360" height="370"/><text x="32" y="440" class="titre-zone">PROXMOX VE · OPTIPLEX</text></g><g><rect x="32" y="450" width="108" height="44"/><text x="86.0" y="476.5">ADGUARD</text></g><g><rect x="152" y="450" width="108" height="44"/><text x="206.0" y="476.5">KUMA</text></g><g><rect x="272" y="450" width="108" height="44"/><text x="326.0" y="476.5">PBS</text></g><g><rect x="32" y="504" width="108" height="44"/><text x="86.0" y="530.5">PROXY</text></g><g><rect x="152" y="504" width="108" height="44"/><text x="206.0" y="530.5">PORTAIL</text></g><g><rect x="272" y="504" width="108" height="44"/><text x="326.0" y="530.5">DC01</text></g><g><rect x="32" y="558" width="108" height="44"/><text x="86.0" y="584.5">GLPI</text></g><g class="fort"><rect x="152" y="558" width="108" height="44"/><text x="206.0" y="584.5">PFSENSE</text></g><g class="zone"><rect x="32" y="630" width="336" height="94"/><text x="44" y="650" class="titre-zone">LAN DE TEST</text></g><g><rect x="48" y="660" width="148" height="48"/><text x="122.0" y="688.5">DEBIAN</text></g><g><rect x="204" y="660" width="148" height="48"/><text x="278.0" y="688.5">WIN 11</text></g><g><rect x="32" y="740" width="160" height="34"/><text x="112.0" y="761.5">SSD · SYSTÈMES</text></g><g><rect x="208" y="740" width="160" height="34"/><text x="288.0" y="761.5">NVME · SAUVEGARDES</text></g><g><rect x="20" y="824" width="170" height="52"/><text x="105.0" y="848.0">DEHORS</text><text x="105.0" y="864.0" class="petit">TAILSCALE</text></g><g><rect x="210" y="824" width="170" height="52"/><text x="295.0" y="848.0">DISCORD</text><text x="295.0" y="864.0" class="petit">alertes</text></g></g>
+        <g class="noeuds"><g><rect x="130" y="10" width="140" height="44"/><text x="200.0" y="36.5">INTERNET</text></g><g><rect x="130" y="90" width="140" height="44"/><text x="200.0" y="116.5">BOX FAI</text></g><g class="fort"><rect x="120" y="170" width="160" height="56"/><text x="200.0" y="196.0">ROUTEUR</text><text x="200.0" y="212.0" class="petit">DD-WRT · VLAN</text></g><g class="zone"><rect x="10" y="260" width="380" height="104"/><text x="22" y="280" class="titre-zone">RÉSEAU DE LA MAISON</text></g><g><rect x="24" y="292" width="170" height="52"/><text x="109.0" y="322.5">PC WINDOWS</text></g><g><rect x="206" y="292" width="170" height="52"/><text x="291.0" y="322.5">MACBOOK</text></g><g class="zone"><rect x="10" y="390" width="380" height="410"/><text x="22" y="410" class="titre-zone">VLAN 2 · ISOLÉ</text></g><g class="hote"><rect x="20" y="420" width="360" height="370"/><text x="32" y="440" class="titre-zone">PROXMOX VE · OPTIPLEX</text></g><g><rect x="32" y="450" width="108" height="44"/><text x="86.0" y="476.5">ADGUARD</text></g><g><rect x="152" y="450" width="108" height="44"/><text x="206.0" y="476.5">KUMA</text></g><g><rect x="272" y="450" width="108" height="44"/><text x="326.0" y="476.5">PBS</text></g><g><rect x="32" y="504" width="108" height="44"/><text x="86.0" y="530.5">PROXY</text></g><g><rect x="152" y="504" width="108" height="44"/><text x="206.0" y="530.5">PORTAIL</text></g><g><rect x="272" y="504" width="108" height="44"/><text x="326.0" y="530.5">T3 CODE</text></g><g><rect x="32" y="558" width="108" height="44"/><text x="86.0" y="584.5">GLPI</text></g><g class="fort"><rect x="152" y="558" width="108" height="44"/><text x="206.0" y="584.5">PFSENSE</text></g><g class="zone"><rect x="32" y="630" width="336" height="94"/><text x="44" y="650" class="titre-zone">LAN DE TEST</text></g><g><rect x="48" y="660" width="304" height="48"/><text x="200.0" y="688.5">DEBIAN</text></g><g><rect x="32" y="740" width="160" height="34"/><text x="112.0" y="761.5">SSD · SYSTÈMES</text></g><g><rect x="208" y="740" width="160" height="34"/><text x="288.0" y="761.5">NVME · SAUVEGARDES</text></g><g><rect x="20" y="824" width="170" height="52"/><text x="105.0" y="848.0">DEHORS</text><text x="105.0" y="864.0" class="petit">TAILSCALE</text></g><g><rect x="210" y="824" width="170" height="52"/><text x="295.0" y="848.0">DISCORD</text><text x="295.0" y="864.0" class="petit">alertes</text></g></g>
         <g class="paquets"><rect width="9" height="9" x="-4.5" y="-4.5"><animateMotion dur="2.4s" begin="0s" repeatCount="indefinite"><mpath href="#mr-net"/></animateMotion></rect><rect width="9" height="9" x="-4.5" y="-4.5"><animateMotion dur="2s" begin=".5s" repeatCount="indefinite"><mpath href="#mr-box"/></animateMotion></rect><rect width="9" height="9" x="-4.5" y="-4.5"><animateMotion dur="2s" begin=".2s" repeatCount="indefinite"><mpath href="#mr-maison"/></animateMotion></rect><rect width="9" height="9" x="-4.5" y="-4.5"><animateMotion dur="3.4s" begin=".8s" repeatCount="indefinite"><mpath href="#mr-vlan"/></animateMotion></rect><rect width="9" height="9" x="-4.5" y="-4.5"><animateMotion dur="1.8s" begin=".4s" repeatCount="indefinite"><mpath href="#mr-pfs"/></animateMotion></rect><rect width="9" height="9" x="-4.5" y="-4.5"><animateMotion dur="3.6s" begin="1.2s" repeatCount="indefinite"><mpath href="#mr-pbs"/></animateMotion></rect><rect width="9" height="9" x="-4.5" y="-4.5"><animateMotion dur="2s" begin=".6s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#mr-ts"/></animateMotion></rect><rect width="9" height="9" x="-4.5" y="-4.5"><animateMotion dur="2s" begin="1.4s" repeatCount="indefinite"><mpath href="#mr-kuma"/></animateMotion></rect></g>
       </svg>
       <div class="legende etiq"><span><i class="l-plein"></i>liaison réseau</span><span><i class="l-point"></i>tunnel ou alerte</span><span><i class="l-paquet"></i>trafic</span><span>Adresses volontairement masquées</span></div>
@@ -294,7 +296,7 @@
         <div class="fiche">
           <div><span class="etiq">Mon rôle</span><p>Tout : récupérer le PC, installer l'hyperviseur, découper le réseau, monter chaque service, le superviser et le sauvegarder.</p></div>
           <div><span class="etiq">Outils</span><p>Proxmox VE, LXC, DD-WRT, AdGuard Home, Uptime Kuma, Proxmox Backup Server, Caddy, GLPI, pfSense, Windows Server, Tailscale</p></div>
-          <div><span class="etiq">Résultat</span><p>11 machines dans un VLAN isolé, des noms en HTTPS, une sauvegarde chaque nuit et une alerte dès qu'un service tombe.</p></div>
+          <div><span class="etiq">Résultat</span><p>10 machines dans un VLAN isolé, des noms en HTTPS, une sauvegarde chaque nuit et une alerte dès qu'un service tombe.</p></div>
         </div>
       </details>
       <details class="projet rv">
@@ -390,6 +392,6 @@
 
 </main>
 
-<script type="module" src="app.js?v=30"></script>
+<script type="module" src="app.js?v=31"></script>
 </body>
 </html>

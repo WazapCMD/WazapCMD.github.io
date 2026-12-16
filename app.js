@@ -1,14 +1,14 @@
 // Portfolio perso : visite du lab (défilement épinglé), horloge, apparitions, aperçus des projets.
-import { creerLab } from './lab3d.js?v=27';
+import { creerLab } from './lab3d.js?v=31';
 
-// Les machines du lab, de haut en bas de la baie, et ce que chacune raconte.
-const UNITES = [
+// Infra précédente (jusqu'au 15/12/2026), de haut en bas de la baie.
+const ANCIENNE = [
   { code: 'RTR-01  DD-WRT', sous: 'routeur · VLAN · pare-feu', u: 1, type: 'routeur',
     titre: 'Le réseau', tags: ['VLAN', 'DHCP', 'segmentation'],
     texte: "Un routeur Netgear passé sous DD-WRT : DHCP, VLAN et pare-feu. Le lab vit dans son propre VLAN, isolé du réseau de la maison." },
   { code: 'PVE  OPTIPLEX 3070', sous: 'Proxmox VE · SSD 480 Go + NVMe 512 Go', u: 2, type: 'hote',
     titre: "L'hyperviseur", tags: ['Proxmox VE', 'LXC', 'KVM', 'stockage'],
-    texte: "Un PC de bureau recyclé en hyperviseur Proxmox. Onze conteneurs et machines virtuelles, un SSD pour les systèmes, un NVMe réservé aux sauvegardes." },
+    texte: "Un PC de bureau recyclé en hyperviseur Proxmox. Une dizaine de conteneurs et machines virtuelles, un SSD pour les systèmes, un NVMe réservé aux sauvegardes." },
   { code: '102  SRV-ADGUARD', sous: 'DNS filtrant · LXC', u: 1,
     titre: 'Le DNS', tags: ['DNS', 'AdGuard Home', 'filtrage'],
     texte: "AdGuard Home répond à toutes les requêtes DNS du réseau, même quand je suis dehors grâce à Tailscale. Trois listes de blocage et les noms en .lab." },
@@ -38,6 +38,26 @@ const UNITES = [
     texte: "Un poste Debian et un poste Windows derrière pfSense, pour vérifier une règle de pare-feu, un DNS ou, bientôt, la jonction au domaine." },
 ];
 
+// Infra à jour : l'annuaire et le poste Windows laissent la place à SRV-T3 (T3 Code + Obsidian).
+const remplacer = { '107  DC01': {
+    code: '113  SRV-T3', sous: 'T3 Code · agents IA · LXC', u: 1,
+    titre: 'Mes agents IA', tags: ['T3 Code', 'Claude Code', 'Codex', 'Obsidian'],
+    texte: "Un conteneur allumé 24 h/24 qui fait tourner T3 Code : je pilote mes agents IA à distance, même depuis mon téléphone. Ils travaillent avec mon second cerveau Obsidian, qui garde la mémoire de chaque projet." },
+  '110 · 111  POSTES': {
+    code: '110  PC-TEST', sous: 'Debian 13 · VM', u: 1,
+    titre: 'Le poste de test', tags: ['Debian 13', 'pfSense', 'tests'],
+    texte: "Un poste Debian derrière pfSense, pour vérifier une règle de pare-feu ou un DNS avant de toucher au vrai réseau." },
+};
+const ACTUELLE = ANCIENNE.map(u => remplacer[u.code] || u).map(u => u.code === '103  SRV-KUMA'
+  ? { ...u, texte: "Uptime Kuma surveille chaque service, dont GLPI, pfSense et mes agents IA. Si l'un tombe, je reçois une alerte sur Discord avec un message que j'ai mis en forme." }
+  : u);
+const INFRAS = [
+  { nom: 'Infra à jour', unites: ACTUELLE },
+  { nom: 'Infra précédente', unites: ANCIENNE },
+];
+let infra = 0;
+let UNITES = INFRAS[0].unites;
+
 const deux = n => String(n).padStart(2, '0');
 const toile = document.getElementById('toile');
 const panneaux = document.getElementById('panneaux');
@@ -46,21 +66,26 @@ const piste = document.getElementById('piste');
 const compteur = document.getElementById('labCompteur');
 
 // Panneaux de texte et barre d'avancement
-UNITES.forEach((u, i) => {
-  panneaux.insertAdjacentHTML('beforeend', `
+let lesPanneaux = [], lesBoutons = [];
+function remplirPanneaux() {
+  panneaux.innerHTML = ''; avance.innerHTML = '';
+  UNITES.forEach((u, i) => {
+    panneaux.insertAdjacentHTML('beforeend', `
     <article class="panneau" data-i="${i}">
       <div class="num"><span>${deux(i + 1)} / ${deux(UNITES.length)}</span><span>${u.code.replace(/\s+/g, ' ')}</span></div>
       <h3>${u.titre}</h3>
       <p>${u.texte}</p>
       <div class="tags">${u.tags.map(t => `<span>${t}</span>`).join('')}</div>
     </article>`);
-  const b = document.createElement('button');
-  b.type = 'button'; b.setAttribute('aria-label', `${deux(i + 1)} · ${u.titre}`);
-  b.addEventListener('click', () => allerA(i));
-  avance.appendChild(b);
-});
-const lesPanneaux = [...panneaux.children];
-const lesBoutons = [...avance.children];
+    const b = document.createElement('button');
+    b.type = 'button'; b.setAttribute('aria-label', `${deux(i + 1)} · ${u.titre}`);
+    b.addEventListener('click', () => allerA(i));
+    avance.appendChild(b);
+  });
+  lesPanneaux = [...panneaux.children];
+  lesBoutons = [...avance.children];
+}
+remplirPanneaux();
 const tel = matchMedia('(max-width: 900px)').matches;
 piste.style.height = `${(UNITES.length + 1) * (tel ? 42 : 52)}svh`; // ~½ écran par machine : visite plus courte
 
@@ -167,7 +192,7 @@ Marseille`,
   lab: () => 'VMID       NOM            RÔLE\n' + UNITES.slice(2).map(u => {
     const [id, ...n] = u.code.split(/\s{2,}/);
     return `${id.padEnd(10)} ${n.join(' ').padEnd(14)} ${u.titre.toLowerCase()}`;
-  }).join('\n') + '\n\n11 conteneurs et VM sur 1 hyperviseur · sauvegarde chaque nuit à 02:00',
+  }).join('\n') + '\n\n10 conteneurs et VM sur 1 hyperviseur · sauvegarde chaque nuit à 02:00',
   skills: () => `systèmes     Proxmox, LXC, Windows Server, Debian, Active Directory, GPO
 réseaux      VLAN, DHCP, DNS, pfSense, DD-WRT, Cisco
 sécurité     clés SSH, moindre privilège, certificats internes, sauvegardes
@@ -342,3 +367,38 @@ if (mail) {
   document.fonts?.ready.then(ajuster);
   addEventListener('resize', ajuster);
 }
+
+// Changer de baie : infra à jour ↔ infra précédente (flèches, clavier ou glissement du doigt)
+const nomInfra = document.getElementById('nomInfra');
+const flecheSuiv = document.getElementById('infraSuiv');
+const flechePrec = document.getElementById('infraPrec');
+function changerInfra(n) {
+  if (n === infra || n < 0 || n >= INFRAS.length) return;
+  const dir = n > infra ? 1 : -1;
+  infra = n;
+  UNITES = INFRAS[n].unites;
+  remplirPanneaux();
+  etape = -2; majDefilement();
+  nomInfra.textContent = INFRAS[n].nom;
+  document.getElementById('lab').classList.toggle('ancienne', n === 1);
+  flecheSuiv.hidden = n === INFRAS.length - 1;
+  flechePrec.hidden = n === 0;
+  if (lab) lab.changer(UNITES, dir);
+}
+flecheSuiv.addEventListener('click', () => changerInfra(infra + 1));
+flechePrec.addEventListener('click', () => changerInfra(infra - 1));
+addEventListener('keydown', e => {
+  const r = piste.getBoundingClientRect();
+  if (r.top > 0 || r.bottom < innerHeight || e.target.closest('input, textarea')) return;
+  if (e.key === 'ArrowRight') changerInfra(infra + 1);
+  if (e.key === 'ArrowLeft') changerInfra(infra - 1);
+});
+let depart = null;
+const colle = piste.querySelector('.colle');
+colle.addEventListener('touchstart', e => { const t = e.touches[0]; depart = { x: t.clientX, y: t.clientY }; }, { passive: true });
+colle.addEventListener('touchend', e => {
+  if (!depart) return;
+  const t = e.changedTouches[0], dx = t.clientX - depart.x, dy = t.clientY - depart.y;
+  depart = null;
+  if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.6) changerInfra(infra + (dx < 0 ? 1 : -1));
+}, { passive: true });
