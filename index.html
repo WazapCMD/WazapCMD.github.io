@@ -13,6 +13,20 @@
 <title>Nael Talbi · Systèmes, réseaux, IA</title>
 <meta name="description" content="Nael Talbi, systèmes, réseaux et IA appliquée, en formation à Marseille. Home lab Proxmox en 3D, Active Directory, supervision, sauvegardes, agents d'IA.">
 <link rel="canonical" href="https://wazapcmd.github.io/">
+<link rel="alternate" hreflang="fr" href="https://wazapcmd.github.io/">
+<link rel="alternate" hreflang="en" href="https://wazapcmd.github.io/?lang=en">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.png" type="image/png" sizes="180x180">
+<link rel="apple-touch-icon" href="favicon.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Nael Talbi","url":"https://wazapcmd.github.io/",
+ "jobTitle":"Alternant systèmes et réseaux","description":"Systèmes, réseaux et IA appliquée, en formation (BTS SIO SISR) à Marseille.",
+ "address":{"@type":"PostalAddress","addressLocality":"Marseille","addressCountry":"FR"},
+ "alumniOf":{"@type":"EducationalOrganization","name":"M2S Formation"},
+ "knowsAbout":["Proxmox VE","Active Directory","Windows Server","Debian","pfSense","VLAN","Uptime Kuma","Cybersécurité","Agents d'IA"],
+ "sameAs":["https://www.linkedin.com/in/nael-talbi","https://github.com/WazapCMD"],
+ "worksFor":{"@type":"Organization","name":"Phocelia","url":"https://www.phocelia.fr","description":"Cofondateur"}}
+</script>
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://wazapcmd.github.io/">
 <meta property="og:title" content="Nael Talbi · Systèmes, réseaux et IA">
@@ -22,10 +36,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=43">
+<link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="lab3d.js?v=37">
+<link rel="modulepreload" href="vendor/three.module.js?v=min">
+<link rel="stylesheet" href="style.css?v=44">
 </head>
 <body>
 
@@ -266,10 +281,10 @@
         <li data-i="4"><span class="etiq">05</span><div><h3>CCNA <em class="en-cours">en cours</em></h3><p class="etiq">Cisco Networking Academy · module 1 validé</p><p class="desc">Réseaux, commutation et routage : VLAN 802.1Q, routage inter-VLAN, Cisco IOS en ligne de commande. Modules 2 et 3 en cours.</p></div></li>
         </ol>
         <div class="certifs-scene" id="certifsScene">
-        <figure class="diplome" data-i="0"><img src="img/certifs/gemini-educator.jpg" alt="Certificat Gemini Certified Educator, Google for Education, au nom de Nael Talbi" width="1200" height="926" decoding="async" loading="lazy"><span class="reflet"></span><span class="tampon">CERTIFIÉ</span></figure>
-        <figure class="diplome" data-i="1"><img src="img/certifs/gemini-student.jpg" alt="Certificat Gemini Certified Student, Google for Education, au nom de Nael Talbi" width="1200" height="926" decoding="async" loading="lazy"><span class="reflet"></span><span class="tampon">83 %</span></figure>
-        <figure class="diplome" data-i="2"><img src="img/certifs/secnum-anssi.jpg" alt="Certificat SecNumacadémie, ANSSI, au nom de Nael Talbi" width="1200" height="848" decoding="async" loading="lazy"><span class="reflet"></span><span class="tampon">96 %</span></figure>
-        <figure class="diplome portrait" data-i="3"><img src="img/certifs/senscyber.jpg" alt="Certificat SensCyber, Cybermalveillance.gouv.fr, au nom de Nael Talbi" width="848" height="1200" decoding="async" loading="lazy"><span class="reflet"></span><span class="tampon">SUIVIE</span></figure>
+        <figure class="diplome" data-i="0"><img src="img/certifs/gemini-educator.webp" alt="Certificat Gemini Certified Educator, Google for Education, au nom de Nael Talbi" width="1200" height="926" decoding="async" loading="lazy"><span class="reflet"></span><span class="tampon">CERTIFIÉ</span></figure>
+        <figure class="diplome" data-i="1"><img src="img/certifs/gemini-student.webp" alt="Certificat Gemini Certified Student, Google for Education, au nom de Nael Talbi" width="1200" height="926" decoding="async" loading="lazy"><span class="reflet"></span><span class="tampon">83 %</span></figure>
+        <figure class="diplome" data-i="2"><img src="img/certifs/secnum-anssi.webp" alt="Certificat SecNumacadémie, ANSSI, au nom de Nael Talbi" width="1200" height="848" decoding="async" loading="lazy"><span class="reflet"></span><span class="tampon">96 %</span></figure>
+        <figure class="diplome portrait" data-i="3"><img src="img/certifs/senscyber.webp" alt="Certificat SensCyber, Cybermalveillance.gouv.fr, au nom de Nael Talbi" width="848" height="1200" decoding="async" loading="lazy"><span class="reflet"></span><span class="tampon">SUIVIE</span></figure>
         <figure class="diplome vierge" data-i="4" aria-label="CCNA, Cisco Networking Academy, en cours : module 1 validé, modules 2 et 3 en cours">
           <div class="feuille">
             <span class="etiq">Cisco Networking Academy</span>
@@ -433,6 +448,6 @@
 
 </main>
 
-<script type="module" src="app.js?v=48"></script>
+<script type="module" src="app.js?v=49"></script>
 </body>
 </html>

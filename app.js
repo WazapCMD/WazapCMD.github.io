@@ -1,5 +1,4 @@
 // Portfolio perso : visite du lab (défilement épinglé), horloge, apparitions, aperçus des projets.
-import { creerLab } from './lab3d.js?v=36';
 import { LANG, t, traduirePage } from './i18n.js?v=39';
 traduirePage();
 const L = o => o[LANG];
@@ -125,10 +124,9 @@ remplirPanneaux();
 const tel = matchMedia('(max-width: 900px)').matches;
 piste.style.height = `${(UNITES.length + 1) * (tel ? 42 : 52)}svh`; // ~½ écran par machine : visite plus courte
 
-// La 3D (repli sur le schéma si WebGL est absent)
+// La 3D (repli sur le schéma si WebGL est absent).
+// Chargée à part : le reste de la page (apparitions, terminal, thème) n'attend ni Three.js ni les polices.
 let lab = null;
-await Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 1500))]); // étiquettes en JetBrains Mono
-try { lab = creerLab(toile, UNITES); } catch (e) { console.warn(e); }
 // Accueil sur téléphone : la baie se loge entre le nom et le socle
 function mesurerZone() {
   if (!lab) return;
@@ -137,10 +135,20 @@ function mesurerZone() {
   const h = innerHeight;
   lab.zone((g.bottom + 12) / h, (so.top - 8) / h);
 }
-document.fonts.ready.then(mesurerZone);
 addEventListener('resize', mesurerZone);
-mesurerZone();
-if (!lab) document.body.classList.add('sans-3d');
+(async () => {
+  try {
+    const [{ creerLab }] = await Promise.all([
+      import('./lab3d.js?v=37'),
+      Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 1500))]), // étiquettes en JetBrains Mono
+    ]);
+    lab = creerLab(toile, UNITES);
+  } catch (e) { console.warn(e); }
+  if (!lab) { document.body.classList.add('sans-3d'); return; }
+  mesurerZone();
+  document.fonts.ready.then(mesurerZone);
+  etape = -2; majDefilement(); // la baie rattrape l'étape où le visiteur se trouve déjà
+})();
 
 // Position du défilement → étape du lab
 let etape = -2;

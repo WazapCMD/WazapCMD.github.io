@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /_local/
+
+Sitemap: https://wazapcmd.github.io/sitemap.xml

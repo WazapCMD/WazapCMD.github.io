@@ -19,7 +19,7 @@ Le site s'ouvre sur une maquette 3D de mon home lab : une baie qu'on visite en f
 
 - HTML, CSS et JavaScript écrits à la main, sans framework ni étape de compilation.
 - [Three.js](https://threejs.org) pour la baie 3D (copie locale dans `vendor/`, licence MIT).
-- Typographies Archivo et JetBrains Mono.
+- Typographies Archivo et JetBrains Mono, hébergées dans `fonts/` (licence SIL OFL 1.1) : aucune requête vers Google Fonts.
 - La 3D s'adapte à l'appareil : qualité réduite automatiquement si l'appareil peine, pause quand elle n'est pas à l'écran.
 - Respect de `prefers-reduced-motion` ; aucun traceur ni outil de mesure d'audience.
 - Hébergé sur GitHub Pages.
