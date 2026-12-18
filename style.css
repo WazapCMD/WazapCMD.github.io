@@ -11,6 +11,10 @@
   --gris: #5E5D58;
   --gris-2: #8C8B85;
   --filet: rgba(17, 17, 17, .16);
+  --carte: #F4F3EF;
+  --voile: rgba(17, 17, 17, .04);
+  --sur-encre-gris: rgba(230, 229, 225, .65);
+  --rideau: rgba(230, 229, 225, .82);
   --large: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
   --mono: 'JetBrains Mono', ui-monospace, monospace;
   --marge: clamp(18px, 3.2vw, 48px);
@@ -262,14 +266,14 @@ body.sans-3d .repli { display: block; position: absolute; right: var(--marge); t
 @keyframes fourmis { to { stroke-dashoffset: -24; } }
 .schema .noeuds g { opacity: 0; transform: translateY(10px); transform-box: fill-box; transition: opacity .5s ease, transform .6s cubic-bezier(.2, .8, .1, 1); }
 .schema.vu .noeuds g { opacity: 1; transform: none; }
-.schema .noeuds rect { fill: #F4F3EF; stroke: var(--encre); stroke-width: 1.4; }
+.schema .noeuds rect { fill: var(--carte); stroke: var(--encre); stroke-width: 1.4; }
 .schema .noeuds .fort rect { fill: var(--encre); }
 .schema .noeuds .fort text { fill: var(--fond); }
 .schema .noeuds .zone rect { fill: none; stroke: var(--encre); stroke-dasharray: 3 5; stroke-width: 1.2; }
-.schema .noeuds .hote rect { fill: rgba(17, 17, 17, .04); stroke-width: 1.2; }
+.schema .noeuds .hote rect { fill: var(--voile); stroke-width: 1.2; }
 .schema .noeuds text { font: 600 13px var(--mono); fill: var(--encre); text-anchor: middle; letter-spacing: .04em; }
 .schema .noeuds text.petit { font-size: 10.5px; font-weight: 500; fill: var(--gris); }
-.schema .noeuds .fort text.petit { fill: #B9B8B2; }
+.schema .noeuds .fort text.petit { fill: var(--sur-encre-gris); }
 .schema .noeuds text.titre-zone { text-anchor: start; font-size: 10.5px; font-weight: 600; fill: var(--gris); letter-spacing: .1em; }
 .schema .noeuds text.note { font-style: normal; }
 .schema .paquets rect { fill: var(--encre); opacity: 0; transition: opacity .4s 1.4s; }
@@ -561,3 +565,88 @@ html { scroll-behavior: smooth; }
   .infra-fleche span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   .infra-fleche.prec { left: var(--marge); }
 }
+
+/* ===== v9 : barre (recruteur pressé, FR/EN), incidents, version 30 secondes ===== */
+.barre .outils { justify-self: end; display: flex; align-items: center; gap: 14px; }
+.presse-btn, .langue { font: inherit; letter-spacing: inherit; text-transform: inherit; color: var(--encre); background: none; border: 1px solid var(--encre); padding: 4px 10px 3px; cursor: pointer; }
+.langue { border-color: transparent; padding-inline: 4px; }
+@media (hover: hover) { .presse-btn:hover { background: var(--encre); color: var(--fond); } .langue:hover { border-color: var(--encre); } }
+@media (max-width: 1280px) { .barre nav { gap: 18px; } .barre .ville { display: none; } }
+@media (max-width: 900px) { .barre .heure { display: none; } .presse-btn, .langue { padding-block: 9px 8px; } }
+@media (max-width: 380px) { .barre .nom { font-size: 11px; } .barre .outils { gap: 6px; } .presse-btn { padding-inline: 7px; } }
+
+/* version 30 secondes : bento à filets, aucune ombre */
+.presse { width: min(1100px, calc(100vw - 2 * var(--marge))); max-height: calc(100svh - 40px); margin: auto; padding: 0; border: 1px solid var(--encre); background: var(--fond); color: var(--encre); overflow: auto; overscroll-behavior: contain; }
+.presse::backdrop { background: var(--rideau); }
+.presse[open] { animation: presse .45s cubic-bezier(.2, .8, .1, 1); }
+@keyframes presse { from { opacity: 0; transform: translateY(24px); } }
+.presse-tete { display: grid; grid-template-columns: 1fr auto; align-items: end; padding: 22px 24px 18px; border-bottom: 1px solid var(--encre); }
+.presse-tete .etiq { grid-column: 1; }
+.presse-tete h2 { grid-column: 1; margin: 6px 0 0; font-weight: 850; font-stretch: 125%; text-transform: uppercase; font-size: clamp(34px, 5vw, 64px); line-height: .9; letter-spacing: -.04em; }
+.presse-tete .fermer { grid-column: 2; grid-row: 1 / 3; align-self: start; width: 44px; height: 44px; font-size: 30px; line-height: 1; background: none; border: 1px solid var(--encre); color: var(--encre); cursor: pointer; }
+@media (hover: hover) { .presse-tete .fermer:hover { background: var(--encre); color: var(--fond); } }
+.bento { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--filet); }
+.bento .case { position: relative; display: flex; flex-direction: column; gap: 10px; padding: 20px 24px 22px; min-height: 150px; background: var(--fond); }
+.bento .large { grid-column: span 2; }
+.bento .noire { background: var(--encre); color: var(--fond); }
+.bento .noire .etiq { color: var(--sur-encre-gris); }
+.bento p { margin: 0; font-size: 15.5px; }
+.bento .gros { font-weight: 850; font-stretch: 125%; text-transform: uppercase; font-size: clamp(28px, 3.4vw, 46px); line-height: .92; letter-spacing: -.03em; }
+.bento .moyen { font-weight: 800; font-stretch: 112%; text-transform: uppercase; font-size: 21px; line-height: 1.05; overflow-wrap: anywhere; }
+.bento .chiffre b { font-weight: 850; font-stretch: 125%; font-size: clamp(64px, 7vw, 104px); line-height: .85; letter-spacing: -.05em; }
+.bento ul { list-style: none; margin: 0; padding: 0; font-size: 14.5px; }
+.bento li { padding: 5px 0; border-top: 1px solid var(--filet); }
+.bento li b { display: block; font: 600 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+.bento .lien { justify-content: space-between; color: var(--encre); transition: background .25s, color .25s; }
+.bento .lien .fleche { font-size: 34px; line-height: 1; align-self: end; transition: transform .35s cubic-bezier(.2, .8, .1, 1); }
+@media (hover: hover) { .bento .lien:hover { background: var(--encre); color: var(--fond); } .bento .lien:hover .etiq { color: var(--sur-encre-gris); } .bento .lien:hover .fleche { transform: translateX(6px); } }
+@media (max-width: 900px) {
+  .bento { grid-template-columns: 1fr 1fr; }
+  .bento .case { min-height: 0; padding: 16px 16px 18px; }
+  .bento .large { grid-column: 1 / -1; }
+  .bento .moyen { font-size: 17px; }
+}
+@media (max-width: 520px) { .bento { grid-template-columns: 1fr; } .bento .chiffre { flex-direction: row; align-items: end; gap: 14px; } .bento .chiffre b { font-size: 56px; } }
+@media (prefers-reduced-motion: reduce) { .presse[open] { animation: none; } }
+@media (min-width: 901px) { .bento .large ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 18px; } }
+
+/* ===== v10 : voyant du lab en direct (seule couleur : celle des voyants de la baie) ===== */
+.voyant { position: relative; z-index: 3; background: var(--fond); display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; padding: 14px var(--marge); border-top: 1px solid var(--filet); border-bottom: 1px solid var(--encre); font: 500 12px/1.4 var(--mono); letter-spacing: .06em; text-transform: uppercase; }
+.voyant[hidden] { display: none; }
+.voyant b { font-weight: 600; margin-left: -16px; }
+.voyant .releve { margin-left: auto; color: var(--gris); }
+.voyant .led { position: relative; width: 9px; height: 9px; border-radius: 50%; background: #2fbf5b; }
+.voyant .led::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: inherit; animation: led 2.4s ease-out infinite; }
+.voyant.alerte .led { background: #d9a21b; }
+.voyant.ancien .led { background: #8d8c86; }
+.voyant.ancien .led::after { animation: none; }
+@keyframes led { from { transform: scale(1); opacity: .55; } to { transform: scale(3.2); opacity: 0; } }
+@media (max-width: 700px) { .voyant { gap: 6px 18px; font-size: 11px; } .voyant .releve { margin-left: 0; width: 100%; } }
+@media (prefers-reduced-motion: reduce) { .voyant .led::after { animation: none; } }
+
+
+/* ===== v12 : mode nuit, « béton de nuit » (mêmes règles : pas de couleur hors voyants) ===== */
+html[data-theme="nuit"] {
+  color-scheme: dark;
+  --fond: #161618;
+  --fond-2: #1F1F22;
+  --encre: #E6E5E1;
+  --gris: #A3A29C;
+  --gris-2: #74736E;
+  --filet: rgba(230, 229, 225, .15);
+  --carte: #1F1F22;
+  --voile: rgba(230, 229, 225, .05);
+  --sur-encre-gris: rgba(22, 22, 24, .62);
+  --rideau: rgba(22, 22, 24, .84);
+}
+/* les diplômes restent du papier : couleurs de jour à l'intérieur */
+html[data-theme="nuit"] .diplome { --fond: #E6E5E1; --fond-2: #DCDBD6; --encre: #111111; --gris: #5E5D58; --filet: rgba(17, 17, 17, .16); filter: brightness(.92); }
+/* bascule douce, seulement pendant le changement */
+html.bascule, html.bascule * { transition: background-color .45s ease, color .45s ease, border-color .45s ease, fill .45s ease, stroke .45s ease !important; }
+.theme-btn { font: inherit; color: var(--encre); background: none; border: 1px solid transparent; width: 30px; height: 26px; display: inline-grid; place-items: center; cursor: pointer; padding: 0; }
+.theme-btn svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.6; }
+.theme-btn .soleil { display: none; }
+html[data-theme="nuit"] .theme-btn .lune { display: none; }
+html[data-theme="nuit"] .theme-btn .soleil { display: block; }
+@media (hover: hover) { .theme-btn:hover { border-color: var(--encre); } }
+@media (max-width: 900px) { .theme-btn { width: 38px; height: 36px; } }

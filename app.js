@@ -1,5 +1,9 @@
 // Portfolio perso : visite du lab (défilement épinglé), horloge, apparitions, aperçus des projets.
-import { creerLab } from './lab3d.js?v=33';
+import { creerLab } from './lab3d.js?v=35';
+import { LANG, t, traduirePage } from './i18n.js?v=37';
+traduirePage();
+const L = o => o[LANG];
+
 
 // Infra précédente (jusqu'au 15/12/2026), de haut en bas de la baie.
 const ANCIENNE = [
@@ -81,10 +85,11 @@ const ETE = [
     titre: "L'automatisation (séries)", tags: ['Sonarr', 'Docker Compose', 'automatisation'],
     texte: "Sonarr fait la même chose pour les séries, épisode par épisode. Tout l'ensemble se relance avec un seul fichier Docker Compose." },
 ];
+const traduire = u => ({ ...u, sous: t(u.sous), titre: t(u.titre), texte: t(u.texte), tags: u.tags.map(t) });
 const INFRAS = [
-  { nom: 'Infra à jour', unites: ACTUELLE },
-  { nom: 'Infra précédente', unites: ANCIENNE },
-  { nom: 'Infra été 2026', unites: ETE },
+  { nom: t('Infra à jour'), unites: ACTUELLE.map(traduire) },
+  { nom: t('Infra précédente'), unites: ANCIENNE.map(traduire) },
+  { nom: t('Infra été 2026'), unites: ETE.map(traduire) },
 ];
 let infra = 0;
 let UNITES = INFRAS[0].unites;
@@ -205,25 +210,68 @@ document.querySelectorAll('.rv, .chiffres').forEach((el, i) => { el.style.transi
 const sortie = document.getElementById('terminalSortie');
 const entree = document.getElementById('terminalEntree');
 const echap = t => t.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
-const COMMANDES = {
+const FR = LANG === 'fr';
+const coupe = (txt, n = matchMedia('(max-width: 600px)').matches ? 36 : 62) => txt.split(' ').reduce((l, m) => { const d = l[l.length - 1]; (d + ' ' + m).trim().length > n ? l.push(m) : l[l.length - 1] = (d + ' ' + m).trim(); return l; }, ['']);
+// Voyant du lab : le lab publie lui-même statut.json (chiffres seulement, aucune adresse ni nom de machine)
+let STATUT = null;
+const ilYa = s => {
+  const m = Math.round(s / 60), h = Math.round(s / 3600), j = Math.round(s / 86400);
+  if (FR) return m < 2 ? "à l'instant" : m < 60 ? `il y a ${m} min` : h < 36 ? `il y a ${h} h` : `il y a ${j} j`;
+  return m < 2 ? 'just now' : m < 60 ? `${m} min ago` : h < 36 ? `${h} h ago` : `${j} days ago`;
+};
+const heureFr = ts => new Intl.DateTimeFormat(FR ? 'fr-FR' : 'en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Paris' }).format(ts * 1000);
+const jourFr = ts => new Intl.DateTimeFormat(FR ? 'fr-FR' : 'en-GB', { day: 'numeric', month: 'short', timeZone: 'Europe/Paris' }).format(ts * 1000);
+function lireStatut(s) {
+  const maintenant = Date.now() / 1000, age = maintenant - s.ts;
+  const ancien = age > 30 * 3600;
+  const panne = s.services.total - s.services.up;
+  const sv = s.sauvegarde || {};
+  const svQuand = !sv.fin ? '' : maintenant - sv.fin < 20 * 3600
+    ? (FR ? `cette nuit à ${heureFr(sv.fin)}` : `last night at ${heureFr(sv.fin)}`)
+    : (FR ? `le ${jourFr(sv.fin)} à ${heureFr(sv.fin)}` : `${jourFr(sv.fin)} at ${heureFr(sv.fin)}`);
+  return {
+    classe: ancien ? 'ancien' : (panne > 0 || sv.ok === false) ? 'alerte' : '',
+    etat: ancien ? (FR ? 'Dernier relevé du lab' : 'Last lab report')
+      : panne > 0 ? (FR ? `Lab en ligne · ${panne} service${panne > 1 ? 's' : ''} en panne` : `Lab online · ${panne} service${panne > 1 ? 's' : ''} down`)
+      : (FR ? 'Lab en ligne' : 'Lab online'),
+    services: FR ? `${s.services.up}/${s.services.total} services répondent` : `${s.services.up}/${s.services.total} services up`,
+    dispo: s.dispo24 != null ? (FR ? `dispo 24 h : ${String(s.dispo24).replace('.', ',')} %` : `24 h availability: ${s.dispo24}%`) : '',
+    sauvegarde: !sv.fin ? '' : (FR ? `sauvegarde ${svQuand} ${sv.ok ? '✓' : '✕'}` : `backup ${svQuand} ${sv.ok ? '✓' : '✕'}`),
+    releve: FR ? `relevé ${ilYa(age)}` : `reported ${ilYa(age)}`,
+  };
+}
+fetch('statut.json?t=' + Math.floor(Date.now() / 300000), { cache: 'no-store' })
+  .then(r => r.ok ? r.json() : Promise.reject(r.status))
+  .then(s => {
+    if (!s || !s.ts || !s.services) return;
+    STATUT = s;
+    const v = lireStatut(s), el = document.getElementById('voyant');
+    el.className = 'voyant ' + v.classe;
+    document.getElementById('vEtat').textContent = v.etat;
+    document.getElementById('vServices').textContent = [v.services, v.dispo].filter(Boolean).join(' · ');
+    document.getElementById('vSauvegarde').textContent = v.sauvegarde;
+    document.getElementById('vReleve').textContent = v.releve;
+    el.hidden = false;
+  })
+  .catch(() => {}); // pas de fichier : le voyant reste caché, rien ne casse
+
+const COMMANDES = FR ? {
   help: () => `Commandes disponibles :
-  whoami     qui je suis
-  lab        les machines de mon home lab
-  skills     ce que je sais faire
-  cv         télécharger mon CV
-  ai         comment je travaille avec l'IA
-  uptime     depuis quand je fais ça
-  ping nael  suis-je disponible ?
-  contact    comment me joindre
-  clear      effacer l'écran`,
+  whoami      qui je suis
+  lab         les machines de mon home lab
+  skills      ce que je sais faire
+  cv          télécharger mon CV
+  ai          comment je travaille avec l'IA
+  uptime      depuis quand je fais ça
+  ping nael   suis-je disponible ?
+  status      l'état du lab, en direct
+  contact     comment me joindre
+  lang en     english version
+  clear       effacer l'écran`,
   whoami: () => `Nael Talbi
 Administrateur systèmes et réseaux, en formation (BTS SIO SISR)
 Alternant dans un groupe de 17 cliniques · cofondateur de Phocelia
 Marseille`,
-  lab: () => 'VMID       NOM            RÔLE\n' + UNITES.slice(2).map(u => {
-    const [id, ...n] = u.code.split(/\s{2,}/);
-    return `${id.padEnd(10)} ${n.join(' ').padEnd(14)} ${u.titre.toLowerCase()}`;
-  }).join('\n') + '\n\n10 conteneurs et VM sur 1 hyperviseur · sauvegarde chaque nuit à 02:00',
   skills: () => `systèmes     Proxmox, LXC, Windows Server, Debian, Active Directory, GPO
 réseaux      VLAN, DHCP, DNS, pfSense, DD-WRT, Cisco
 sécurité     clés SSH, moindre privilège, certificats internes, sauvegardes
@@ -236,26 +284,75 @@ alternance   depuis janvier 2026
 load average : curieux, curieux, curieux`,
   'ping nael': () => `PING nael (Marseille) : 56 octets de données
 64 octets de nael : icmp_seq=1 ttl=64 temps=0.4 ms  ouvert aux échanges
-64 octets de nael : icmp_seq=2 ttl=64 temps=0.4 ms  répond aux e-mails
+64 octets de nael : icmp_seq=2 ttl=64 temps=0.4 ms  cherche une alternance Bac+3 (sept. 2027)
 --- nael : 2 paquets transmis, 2 reçus, 0 % de perte ---`,
   ai: () => `agents     Claude Code, Codex, Gemini, sur mes serveurs par SSH à clé
 règles     aucun secret, instantané avant d'agir, une étape puis un contrôle
 mémoire    second cerveau Obsidian, journal tenu à chaque tâche
 formation  Phocelia : former les équipes, automatiser les PME
 certifs    Google Gemini Student et Educator`,
-  cv: () => { setTimeout(() => { const a = document.createElement('a'); a.href = 'CV_Nael_Talbi.pdf'; a.download = ''; a.click(); }, 400); return 'Téléchargement de CV_Nael_Talbi.pdf…'; },
+} : {
+  help: () => `Available commands:
+  whoami      who I am
+  lab         the machines in my home lab
+  skills      what I can do
+  cv          download my résumé (in French)
+  ai          how I work with AI
+  uptime      how long I've been at it
+  ping nael   am I available?
+  status      live lab status
+  contact     how to reach me
+  lang fr     version française
+  clear       clear the screen`,
+  whoami: () => `Nael Talbi
+Systems and network administrator in training (BTS SIO SISR, French 2-year IT degree)
+Work-study in a group of 17 clinics · co-founder of Phocelia
+Marseille, France`,
+  skills: () => `systems      Proxmox, LXC, Windows Server, Debian, Active Directory, GPO
+networks     VLAN, DHCP, DNS, pfSense, DD-WRT, Cisco
+security     SSH keys, least privilege, internal certificates, backups
+monitoring   Uptime Kuma, Zabbix, alerting
+support      Jira Service Management, GLPI
+scripting    PowerShell, Bash, BAT, Python`,
+  uptime: () => `home lab     since 2025
+BTS SIO      since September 2025
+work-study   since January 2026
+load average: curious, curious, curious`,
+  'ping nael': () => `PING nael (Marseille): 56 data bytes
+64 bytes from nael: icmp_seq=1 ttl=64 time=0.4 ms  open to opportunities
+64 bytes from nael: icmp_seq=2 ttl=64 time=0.4 ms  looking for a work-study bachelor (Sept. 2027)
+--- nael: 2 packets transmitted, 2 received, 0% packet loss ---`,
+  ai: () => `agents     Claude Code, Codex, Gemini, on my servers over key-based SSH
+rules      no secrets, snapshot before acting, one step then a check
+memory     Obsidian second brain, log written after every task
+training   Phocelia: training teams, automating small businesses
+certs      Google Gemini Student and Educator`,
+};
+Object.assign(COMMANDES, {
+  lab: () => (FR ? 'VMID       NOM            RÔLE\n' : 'VMID       NAME           ROLE\n') + UNITES.slice(2).map(u => {
+    const [id, ...n] = u.code.split(/\s{2,}/);
+    return `${id.padEnd(10)} ${n.join(' ').padEnd(14)} ${u.titre.toLowerCase()}`;
+  }).join('\n') + (FR ? '\n\n10 conteneurs et VM sur 1 hyperviseur · sauvegarde chaque nuit à 02:00' : '\n\n10 containers and VMs on 1 hypervisor · backup every night at 02:00'),
+  cv: () => { setTimeout(() => { const a = document.createElement('a'); a.href = 'CV_Nael_Talbi.pdf'; a.download = ''; a.click(); }, 400); return FR ? 'Téléchargement de CV_Nael_Talbi.pdf…' : 'Downloading CV_Nael_Talbi.pdf (in French)…'; },
   contact: () => `e-mail    talbinael10@gmail.com
 linkedin  linkedin.com/in/nael-talbi
 github    github.com/WazapCMD`,
-};
+});
 function repondre(c) {
   if (!c) return '';
-  if (/^sudo\b/.test(c)) return "nael n'est pas dans le fichier sudoers. Cet incident sera signalé.";
+  if (/^sudo hire( nael)?$/.test(c)) { setTimeout(() => document.getElementById('contact').scrollIntoView({ behavior: 'smooth' }), 900); return FR ? '[sudo] accès accordé. Ouverture du contact…' : '[sudo] access granted. Opening contact…'; }
+  if (/^sudo\b/.test(c)) return FR ? "nael n'est pas dans le fichier sudoers. Cet incident sera signalé." : 'nael is not in the sudoers file. This incident will be reported.';
+  if (/^lang (en|fr)$/.test(c)) { const l = c.slice(5); if (l === LANG) return FR ? 'Déjà en français.' : 'Already in English.'; setTimeout(() => document.getElementById('langue').click(), 500); return l === 'en' ? 'Switching to English…' : 'Passage en français…'; }
+  if (/^(status|systemctl status)$/.test(c)) {
+    if (!STATUT) return FR ? 'statut : aucun relevé reçu du lab pour le moment.' : 'status: no report received from the lab yet.';
+    const v = lireStatut(STATUT);
+    return [`● ${v.etat}`, `  ${v.services}`, v.dispo && `  ${v.dispo}`, v.sauvegarde && `  ${v.sauvegarde}`, `  ${v.releve}`].filter(Boolean).join('\n');
+  }
   if (/^(ls|ls -la|ls lab)$/.test(c)) return COMMANDES.lab();
-  if (/^(cat|less|more) /.test(c)) return `${c.split(' ')[1]} : permission refusée (moindre privilège, désolé)`;
-  if (/^rm\b/.test(c)) return 'Refusé. Ici, on fait un instantané avant de supprimer quoi que ce soit.';
+  if (/^(cat|less|more) /.test(c)) return FR ? `${c.split(' ')[1]} : permission refusée (moindre privilège, désolé)` : `${c.split(' ')[1]}: permission denied (least privilege, sorry)`;
+  if (/^rm\b/.test(c)) return FR ? 'Refusé. Ici, on fait un instantané avant de supprimer quoi que ce soit.' : 'Denied. Around here, we take a snapshot before deleting anything.';
   if (COMMANDES[c]) return COMMANDES[c]();
-  return `${c.split(' ')[0]} : commande introuvable. Tapez help.`;
+  return FR ? `${c.split(' ')[0]} : commande introuvable. Tapez help.` : `${c.split(' ')[0]}: command not found. Type help.`;
 }
 const index = document.getElementById('terminalRaccourcis');
 function executer(cmd) {
@@ -414,8 +511,8 @@ function changerInfra(n) {
   document.getElementById('lab').classList.toggle('ancienne', n > 0);
   flecheSuiv.hidden = n === INFRAS.length - 1;
   flechePrec.hidden = n === 0;
-  if (n < INFRAS.length - 1) { flecheSuiv.querySelector('span').textContent = INFRAS[n + 1].nom; flecheSuiv.setAttribute('aria-label', `Voir : ${INFRAS[n + 1].nom}`); }
-  if (n > 0) { flechePrec.querySelector('span').textContent = INFRAS[n - 1].nom; flechePrec.setAttribute('aria-label', `Revenir : ${INFRAS[n - 1].nom}`); }
+  if (n < INFRAS.length - 1) { flecheSuiv.querySelector('span').textContent = INFRAS[n + 1].nom; flecheSuiv.setAttribute('aria-label', `${t('Voir : ')}${INFRAS[n + 1].nom}`); }
+  if (n > 0) { flechePrec.querySelector('span').textContent = INFRAS[n - 1].nom; flechePrec.setAttribute('aria-label', `${t('Revenir : ')}${INFRAS[n - 1].nom}`); }
   if (lab) lab.changer(UNITES, dir);
 }
 flecheSuiv.addEventListener('click', () => changerInfra(infra + 1));
@@ -435,3 +532,46 @@ colle.addEventListener('touchend', e => {
   depart = null;
   if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.6) changerInfra(infra + (dx < 0 ? 1 : -1));
 }, { passive: true });
+
+// Recruteur pressé : l'essentiel en 30 secondes, dans une fenêtre
+const presse = document.getElementById('presse');
+document.getElementById('presseOuvrir').addEventListener('click', () => presse.showModal());
+document.getElementById('presseFermer').addEventListener('click', () => presse.close());
+presse.addEventListener('click', e => {
+  if (e.target === presse) presse.close();                       // clic en dehors de la fenêtre
+  if (e.target.closest('[data-fermer]')) presse.close();          // le lien vers les projets ferme la fenêtre
+});
+
+// Changer de langue : la page se recharge au même endroit
+document.getElementById('langue').addEventListener('click', () => { try { sessionStorage.setItem('retour', String(scrollY)); } catch (e) {} });
+try {
+  const y = sessionStorage.getItem('retour');
+  if (y !== null) { sessionStorage.removeItem('retour'); requestAnimationFrame(() => scrollTo({ top: +y, behavior: 'instant' })); }
+} catch (e) {}
+
+// Mode nuit : bascule jour / nuit, choix gardé dans le navigateur
+const boutonTheme = document.getElementById('theme');
+const libelleTheme = () => {
+  const nuit = document.documentElement.dataset.theme === 'nuit';
+  boutonTheme.setAttribute('aria-label', FR ? (nuit ? 'Mode jour' : 'Mode nuit') : (nuit ? 'Day mode' : 'Night mode'));
+  boutonTheme.title = boutonTheme.getAttribute('aria-label');
+};
+libelleTheme();
+boutonTheme.addEventListener('click', () => {
+  const html = document.documentElement;
+  const nouveau = html.dataset.theme === 'nuit' ? 'jour' : 'nuit';
+  html.classList.add('bascule');
+  html.dataset.theme = nouveau;
+  try { localStorage.setItem('theme', nouveau); } catch (e) {}
+  if (lab) lab.theme(nouveau);
+  libelleTheme();
+  setTimeout(() => html.classList.remove('bascule'), 500);
+});
+// si l'appareil change de mode et qu'aucun choix n'a été fait sur le site, on suit
+matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', e => {
+  let choix = null; try { choix = localStorage.getItem('theme'); } catch (_) {}
+  if (choix) return;
+  document.documentElement.dataset.theme = e.matches ? 'nuit' : 'jour';
+  if (lab) lab.theme(document.documentElement.dataset.theme);
+  libelleTheme();
+});

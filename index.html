@@ -3,7 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="only light">
+<meta name="color-scheme" content="light dark">
+<script>
+  // thème avant le premier affichage (pas de flash) : choix gardé, sinon réglage de l'appareil
+  (function () { var t; try { t = localStorage.getItem('theme'); } catch (e) {}
+    if (t !== 'jour' && t !== 'nuit') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'nuit' : 'jour';
+    document.documentElement.dataset.theme = t; })();
+</script>
 <title>Nael Talbi · Systèmes, réseaux, IA</title>
 <meta name="description" content="Nael Talbi, systèmes, réseaux et IA appliquée, en formation à Marseille. Home lab Proxmox en 3D, Active Directory, supervision, sauvegardes, agents d'IA.">
 <link rel="canonical" href="https://wazapcmd.github.io/">
@@ -19,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=32">
+<link rel="stylesheet" href="style.css?v=41">
 </head>
 <body>
 
@@ -33,10 +39,33 @@
     <a href="#parcours">Parcours</a>
     <a href="#projets">Projets</a>
     <a href="#contact">Contact</a>
-    <a class="cv" href="CV_Nael_Talbi.pdf" download>CV <span aria-hidden="true">↓</span></a>
   </nav>
-  <div class="heure"><span class="point"></span><span>Marseille <span id="heure">--:--</span></span></div>
+  <div class="outils">
+    <button class="presse-btn" id="presseOuvrir" type="button" aria-haspopup="dialog">Recruteur pressé ?</button>
+    <button class="theme-btn" id="theme" type="button" aria-label="Mode nuit"><svg class="lune" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><svg class="soleil" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg></button>
+    <a class="langue" id="langue" href="?lang=en" hreflang="en" lang="en" aria-label="English version">EN</a>
+    <div class="heure"><span class="point"></span><span class="ville">Marseille <span id="heure">--:--</span></span></div>
+  </div>
 </header>
+
+<!-- RECRUTEUR PRESSÉ : l'essentiel en 30 secondes -->
+<dialog class="presse" id="presse" aria-labelledby="presseTitre">
+  <div class="presse-tete">
+    <span class="etiq">Version 30 secondes</span>
+    <h2 id="presseTitre">L'essentiel</h2>
+    <button class="fermer" id="presseFermer" type="button" aria-label="Fermer"><span aria-hidden="true">×</span></button>
+  </div>
+  <div class="bento">
+    <div class="case large noire"><span class="etiq">Je cherche</span><p class="gros">Une alternance Bac+3</p><p>Systèmes, réseaux, cybersécurité · dès septembre 2027 · basé à Marseille</p></div>
+    <div class="case"><span class="etiq">Aujourd'hui</span><p>BTS SIO SISR en alternance, diplôme en 2027.</p></div>
+    <div class="case chiffre"><b>10</b><span class="etiq">machines dans mon home lab</span></div>
+    <div class="case large"><span class="etiq">Mes points forts</span><ul><li><b>Systèmes</b> Proxmox, Windows Server, AD</li><li><b>Réseaux</b> VLAN, pfSense, DNS</li><li><b>IA appliquée</b> agents encadrés</li></ul></div>
+    <div class="case chiffre"><b>4</b><span class="etiq">certifications · CCNA en cours</span></div>
+    <a class="case lien" href="#projets" data-fermer><span class="etiq">Ce que j'ai construit</span><p class="moyen">6 projets, du home lab à Phocelia</p><span class="fleche" aria-hidden="true">→</span></a>
+    <a class="case lien large" href="CV_Nael_Talbi.pdf" download><span class="etiq">PDF · 1 page</span><p class="moyen">Télécharger mon CV</p><span class="fleche" aria-hidden="true">↓</span></a>
+    <a class="case lien large" href="mailto:talbinael10@gmail.com"><span class="etiq">Me joindre</span><p class="moyen">talbinael10@gmail.com</p><span class="fleche" aria-hidden="true">→</span></a>
+  </div>
+</dialog>
 
 <canvas id="toile" aria-label="Maquette 3D de mon home lab : une baie avec un routeur, un hyperviseur et ses machines"></canvas>
 
@@ -72,6 +101,15 @@
     <div class="rv"><b>3</b><span class="etiq">réseaux séparés</span></div>
     <div class="rv"><b>10</b><span class="etiq">services supervisés</span></div>
     <div class="rv"><b>02:00</b><span class="etiq">sauvegarde, chaque nuit</span></div>
+  </div>
+
+  <!-- VOYANT : état réel du lab, publié par le lab lui-même (statut.json, chiffres seulement) -->
+  <div class="voyant" id="voyant" hidden>
+    <span class="led" aria-hidden="true"></span>
+    <b id="vEtat"></b>
+    <span id="vServices"></span>
+    <span id="vSauvegarde"></span>
+    <span class="releve" id="vReleve"></span>
   </div>
 
   <!-- LE PLAN : schéma réseau dessiné, paquets qui circulent -->
@@ -364,6 +402,7 @@
         <button type="button" data-cmd="skills"><b>skills</b><span>ce que je sais faire</span></button>
         <button type="button" data-cmd="ai"><b>ai</b><span>mon travail avec l'IA</span></button>
         <button type="button" data-cmd="uptime"><b>uptime</b><span>depuis quand</span></button>
+        <button type="button" data-cmd="status"><b>status</b><span>le lab, en direct</span></button>
         <button type="button" data-cmd="ping nael"><b>ping nael</b><span>suis-je disponible ?</span></button>
         <button type="button" data-cmd="cv"><b>cv</b><span>télécharger mon CV</span></button>
         <button type="button" data-cmd="contact"><b>contact</b><span>me joindre</span></button>
@@ -392,6 +431,6 @@
 
 </main>
 
-<script type="module" src="app.js?v=33"></script>
+<script type="module" src="app.js?v=45"></script>
 </body>
 </html>

@@ -18,9 +18,19 @@ export function creerLab(canvas, unites) {
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(28, 1, 0.1, 100);
 
+  // Deux ambiances : maquette blanche le jour, maquette grise la nuit (seuls les voyants restent en couleur)
+  const PALETTES = {
+    jour: { blanc: 0xf4f3ef, casse: 0xe9e8e3, encre: 0x111111, op: 0.55, trou: 0x2a2a28, eteint: 0x3a3a36,
+      ciel: 0xffffff, terre: 0xb9b7b0, ambiance: 2.1, soleil: 2.2, ombre: 0.14, etiq: ['#f4f3ef', '#111', '#6b6a64'] },
+    nuit: { blanc: 0x2c2c31, casse: 0x252529, encre: 0xe6e5e1, op: 0.32, trou: 0x0b0b0d, eteint: 0x1a1a1d,
+      ciel: 0xaab0c4, terre: 0x1a1a1e, ambiance: 1.25, soleil: 1.05, ombre: 0.42, etiq: ['#2c2c31', '#e6e5e1', '#9a9994'] },
+  };
+  let pal = PALETTES[document.documentElement.dataset.theme === 'nuit' ? 'nuit' : 'jour'];
+
   // Lumières : ciel doux + soleil rasant pour les ombres portées
-  scene.add(new THREE.HemisphereLight(0xffffff, 0xb9b7b0, 2.1));
-  const soleil = new THREE.DirectionalLight(0xffffff, 2.2);
+  const ciel = new THREE.HemisphereLight(pal.ciel, pal.terre, pal.ambiance);
+  scene.add(ciel);
+  const soleil = new THREE.DirectionalLight(0xffffff, pal.soleil);
   soleil.position.set(-4, 9, 6);
   soleil.castShadow = true;
   soleil.shadow.mapSize.set(faible ? 1024 : 2048, faible ? 1024 : 2048);
@@ -29,19 +39,19 @@ export function creerLab(canvas, unites) {
   soleil.shadow.radius = 6;
   scene.add(soleil);
 
-  const sol = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.ShadowMaterial({ opacity: 0.14 }));
+  const sol = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.ShadowMaterial({ opacity: pal.ombre }));
   sol.rotation.x = -Math.PI / 2;
   sol.receiveShadow = true;
   scene.add(sol);
 
   // Matériaux : tout en blanc mat, une seule encre pour les arêtes
-  const blanc = new THREE.MeshStandardMaterial({ color: 0xf4f3ef, roughness: 0.9, metalness: 0 });
-  const blancCasse = new THREE.MeshStandardMaterial({ color: 0xe9e8e3, roughness: 0.95 });
-  const encre = new THREE.LineBasicMaterial({ color: 0x111111, transparent: true, opacity: 0.55 });
-  const trou = new THREE.MeshBasicMaterial({ color: 0x2a2a28 });
+  const blanc = new THREE.MeshStandardMaterial({ color: pal.blanc, roughness: 0.9, metalness: 0 });
+  const blancCasse = new THREE.MeshStandardMaterial({ color: pal.casse, roughness: 0.95 });
+  const encre = new THREE.LineBasicMaterial({ color: pal.encre, transparent: true, opacity: pal.op });
+  const trou = new THREE.MeshBasicMaterial({ color: pal.trou });
 
-  const aretes = (mesh, o = 0.55) => {
-    const l = new THREE.LineSegments(new THREE.EdgesGeometry(mesh.geometry, 20), o === 0.55 ? encre : new THREE.LineBasicMaterial({ color: 0x111111, transparent: true, opacity: o }));
+  const aretes = (mesh) => {
+    const l = new THREE.LineSegments(new THREE.EdgesGeometry(mesh.geometry, 20), encre);
     mesh.add(l);
     return mesh;
   };
@@ -78,10 +88,10 @@ export function creerLab(canvas, unites) {
     const c = document.createElement('canvas');
     c.width = 1024; c.height = 128;
     const g = c.getContext('2d');
-    g.fillStyle = '#f4f3ef'; g.fillRect(0, 0, c.width, c.height);
-    g.fillStyle = '#111'; g.font = '600 52px "JetBrains Mono", ui-monospace, monospace';
+    g.fillStyle = pal.etiq[0]; g.fillRect(0, 0, c.width, c.height);
+    g.fillStyle = pal.etiq[1]; g.font = '600 52px "JetBrains Mono", ui-monospace, monospace';
     g.textBaseline = 'middle'; g.fillText(texte, 18, 46);
-    g.fillStyle = '#6b6a64'; g.font = '400 34px "JetBrains Mono", ui-monospace, monospace';
+    g.fillStyle = pal.etiq[2]; g.font = '400 34px "JetBrains Mono", ui-monospace, monospace';
     g.fillText(sous, 18, 98);
     const t = new THREE.CanvasTexture(c);
     t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
@@ -89,8 +99,9 @@ export function creerLab(canvas, unites) {
   }
 
   // Les unités, de haut en bas (reconstruites quand on change d'infra)
-  let leds = [], blocs = [], contenu = null;
+  let leds = [], blocs = [], contenu = null, courantes = unites;
   function monter(unites) {
+    courantes = unites;
     if (contenu) {
       baie.remove(contenu);
       contenu.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material && o.material.map) o.material.map.dispose(); });
@@ -265,7 +276,7 @@ export function creerLab(canvas, unites) {
     });
     leds.forEach(l => {
       const on = l.vitesse > 2 ? (Math.sin(etat.t * l.vitesse + l.phase) > 0.2) : (Math.sin(etat.t * l.vitesse + l.phase) > -0.85);
-      l.mat.color.setHex(on || reduit ? l.base : 0x3a3a36);
+      l.mat.color.setHex(on || reduit ? l.base : pal.eteint);
     });
     // qualité automatique : si l'appareil peine (plus de 22 ms par image), on allège
     if (!calme && dt > 0) {
@@ -301,6 +312,17 @@ export function creerLab(canvas, unites) {
       else if (!p && !enMarche) { enMarche = true; derniere = performance.now(); requestAnimationFrame(boucle); }
     },
     decalage(x) { etat.decalX = x; },
+    // mode jour / nuit : nouvelles couleurs, étiquettes redessinées
+    theme(nom) {
+      pal = PALETTES[nom === 'nuit' ? 'nuit' : 'jour'];
+      blanc.color.setHex(pal.blanc); blancCasse.color.setHex(pal.casse); trou.color.setHex(pal.trou);
+      encre.color.setHex(pal.encre); encre.opacity = pal.op;
+      ciel.color.setHex(pal.ciel); ciel.groundColor.setHex(pal.terre); ciel.intensity = pal.ambiance;
+      soleil.intensity = pal.soleil; sol.material.opacity = pal.ombre;
+      if (glisse.t >= 1) { const sorties = blocs.map(b => b.sortie); monter(courantes); blocs.forEach((b, i) => { b.sortie = sorties[i] || 0; b.g.position.z = b.sortie; }); }
+      calme = false;
+      renderer.render(scene, camera);
+    },
     // passer à une autre baie (dir : 1 = vers la droite, -1 = vers la gauche)
     changer(unites, dir = 1) {
       Object.assign(glisse, { t: 0, dir, suite: unites, fait: false });
