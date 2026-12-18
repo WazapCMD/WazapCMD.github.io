@@ -567,11 +567,3 @@ boutonTheme.addEventListener('click', () => {
   libelleTheme();
   setTimeout(() => html.classList.remove('bascule'), 500);
 });
-// si l'appareil change de mode et qu'aucun choix n'a été fait sur le site, on suit
-matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', e => {
-  let choix = null; try { choix = localStorage.getItem('theme'); } catch (_) {}
-  if (choix) return;
-  document.documentElement.dataset.theme = e.matches ? 'nuit' : 'jour';
-  if (lab) lab.theme(document.documentElement.dataset.theme);
-  libelleTheme();
-});
