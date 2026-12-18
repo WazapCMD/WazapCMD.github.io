@@ -6,4 +6,20 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://wazapcmd.github.io/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://wazapcmd.github.io/?lang=en"/>
   </url>
+  <url>
+    <loc>https://wazapcmd.github.io/carnet/</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://wazapcmd.github.io/carnet/vlan-home-lab.html</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://wazapcmd.github.io/carnet/sauvegardes-et-panne.html</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://wazapcmd.github.io/carnet/agents-ia-lxc.html</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
 </urlset>

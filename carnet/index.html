@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<script>(function () { var t; try { t = localStorage.getItem('theme'); } catch (e) {} if (t !== 'jour' && t !== 'nuit') t = 'jour'; document.documentElement.dataset.theme = t; })();</script>
+<title>Carnet technique · Carnet · Nael Talbi</title>
+<meta name="description" content="Retours d&#x27;expérience de Nael Talbi sur son home lab : réseau, sauvegardes, agents d&#x27;IA.">
+<link rel="canonical" href="https://wazapcmd.github.io/carnet/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Carnet technique">
+<meta property="og:description" content="Retours d&#x27;expérience de Nael Talbi sur son home lab : réseau, sauvegardes, agents d&#x27;IA.">
+<meta property="og:url" content="https://wazapcmd.github.io/carnet/">
+<meta property="og:image" content="https://wazapcmd.github.io/img/partage.jpg">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../favicon.png">
+<link rel="preload" href="../fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css?v=46">
+<link rel="stylesheet" href="../carnet/carnet.css?v=2">
+</head>
+<body>
+<header class="c-barre">
+  <a href="../">Nael Talbi</a>
+  <nav><a href="../carnet/">Carnet</a><a class="moins" href="../#projets">Projets</a><a href="../#contact">Contact</a></nav>
+</header>
+<main class="c-page">
+<div class="c-tete">
+  <span class="etiq">Carnet technique</span>
+  <h1>Ce que j'ai appris en le faisant</h1>
+  <p class="chapo">De courts retours d'expérience sur mon home lab : le problème, mes choix, ce qui a coincé, et ce que j'en retiens. Sans adresse ni détail sensible.</p>
+</div>
+<nav class="c-liste" aria-label="Articles">
+  <a href="vlan-home-lab.html"><span class="etiq">01</span><h2>Isoler mon lab dans un VLAN</h2><p>Mes serveurs de test vivaient sur le même réseau que les téléphones et la télé de la maison. Voici comment je les ai mis à part, sans rien ouvrir sur Internet.</p><span class="fl" aria-hidden="true">→</span></a>
+  <a href="sauvegardes-et-panne.html"><span class="etiq">02</span><h2>Sauvegarder chaque nuit, et ce qu'une panne m'a appris</h2><p>Mes machines sont sauvegardées toutes les nuits à 2 h. Une coupure de huit heures m'a montré ce qui manquait encore.</p><span class="fl" aria-hidden="true">→</span></a>
+  <a href="agents-ia-lxc.html"><span class="etiq">03</span><h2>Piloter des agents IA depuis un conteneur</h2><p>Un conteneur allumé 24 h/24 fait tourner mes agents d'IA. Je les pilote depuis mon téléphone, avec des règles écrites qu'ils doivent suivre.</p><span class="fl" aria-hidden="true">→</span></a>
+</nav>
+<div class="c-suite"><a href="../">← Retour au portfolio</a><a href="../#contact">Me contacter →</a></div>
+</main>
+</body>
+</html>

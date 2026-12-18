@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<script>(function () { var t; try { t = localStorage.getItem('theme'); } catch (e) {} if (t !== 'jour' && t !== 'nuit') t = 'jour'; document.documentElement.dataset.theme = t; })();</script>
+<title>Piloter des agents IA depuis un conteneur · Carnet · Nael Talbi</title>
+<meta name="description" content="Un conteneur allumé 24 h/24 fait tourner mes agents d&#x27;IA. Je les pilote depuis mon téléphone, avec des règles écrites qu&#x27;ils doivent suivre.">
+<link rel="canonical" href="https://wazapcmd.github.io/carnet/agents-ia-lxc.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Piloter des agents IA depuis un conteneur">
+<meta property="og:description" content="Un conteneur allumé 24 h/24 fait tourner mes agents d&#x27;IA. Je les pilote depuis mon téléphone, avec des règles écrites qu&#x27;ils doivent suivre.">
+<meta property="og:url" content="https://wazapcmd.github.io/carnet/agents-ia-lxc.html">
+<meta property="og:image" content="https://wazapcmd.github.io/img/partage.jpg">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../favicon.png">
+<link rel="preload" href="../fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css?v=46">
+<link rel="stylesheet" href="../carnet/carnet.css?v=2">
+</head>
+<body>
+<header class="c-barre">
+  <a href="../">Nael Talbi</a>
+  <nav><a href="../carnet/">Carnet</a><a class="moins" href="../#projets">Projets</a><a href="../#contact">Contact</a></nav>
+</header>
+<main class="c-page">
+<div class="c-tete">
+  <span class="etiq">Carnet · 03</span>
+  <h1>Piloter des agents IA depuis un conteneur</h1>
+  <p class="chapo">Un conteneur allumé 24 h/24 fait tourner mes agents d'IA. Je les pilote depuis mon téléphone, avec des règles écrites qu'ils doivent suivre.</p>
+  <div class="c-meta"><span>IA appliquée</span><span>T3 Code · Claude Code · Codex · Obsidian</span><span>Lecture 4 min</span></div>
+</div>
+<article class="c-corps">
+<h2><span>01</span><em>L'idée</em></h2>
+<p>J'utilise des agents d'IA pour administrer mon lab, écrire de la documentation et faire évoluer ce site. Mais un agent qui tourne sur mon Mac s'arrête quand je ferme l'ordinateur. Je voulais <strong>un poste de travail pour mes agents, toujours allumé, joignable de partout</strong>.</p>
+<h2><span>02</span><em>Le montage</em></h2>
+<ul>
+<li><strong>Un conteneur LXC dédié</strong> sur Proxmox, avec T3 Code, une interface qui permet de lancer et suivre plusieurs agents (Claude Code, Codex) en parallèle.</li>
+<li><strong>Un service système</strong> qui le démarre tout seul et le relance s'il plante, sous <strong>un utilisateur sans droits d'administration</strong>, pas en root.</li>
+<li><strong>Un nom en HTTPS dans le lab</strong>, servi par mon proxy interne, et accessible de l'extérieur uniquement par le tunnel Tailscale. Rien n'est exposé sur Internet.</li>
+<li><strong>Une mémoire commune</strong> : mon second cerveau Obsidian. L'agent y lit l'état de chaque projet avant d'agir, et y note ce qu'il a fait.</li>
+</ul>
+<figure class="c-figure">
+<svg viewBox="0 0 760 210" role="img" aria-label="Ma demande depuis le téléphone, par Tailscale, vers le conteneur des agents, qui lit ses règles et la mémoire Obsidian, agit, puis me rend compte">
+  <g class="fort"><rect x="20" y="80" width="130" height="48"/><text x="85" y="102">MOI</text><text class="petit" x="85" y="118" style="fill:var(--fond)">téléphone</text></g>
+  <path d="M150 104 H210"/><text class="petit" x="180" y="96">tunnel</text>
+  <g><rect x="210" y="80" width="180" height="48"/><text x="300" y="102">CONTENEUR</text><text class="petit" x="300" y="118">agents IA · 24 h/24</text></g>
+  <path d="M390 92 H450 V40 H470"/><path d="M390 116 H450 V168 H470"/>
+  <g><rect x="470" y="18" width="130" height="44"/><text x="535" y="45">RÈGLES</text></g>
+  <g><rect x="470" y="146" width="130" height="44"/><text x="535" y="173">OBSIDIAN</text></g>
+  <path d="M600 40 H640 V104 H660"/><path d="M600 168 H640 V104"/>
+  <g><rect x="660" y="80" width="90" height="48"/><text x="705" y="109">ACTION</text></g>
+</svg>
+<figcaption>La boucle : demande, règles, mémoire, action, compte rendu</figcaption>
+</figure>
+<h2><span>03</span><em>Les garde-fous</em></h2>
+<p>Un agent qui peut taper des commandes sur des serveurs doit être encadré. Mes règles sont écrites dans des fichiers que l'agent lit à chaque session :</p>
+<ul>
+<li><strong>Jamais de mot de passe</strong> lu, écrit ou affiché. Si une commande en demande un, c'est moi qui le tape.</li>
+<li><strong>Avant une action risquée</strong> (service, réseau, suppression, mise à jour) : il s'arrête, me rappelle de faire un snapshot de la VM, et attend mon accord.</li>
+<li><strong>Une étape à la fois</strong>, avec une vérification après chaque commande.</li>
+<li><strong>Un second avis</strong> : je peux demander à un autre modèle de relire, en lecture seule. Il conseille, il n'agit pas.</li>
+</ul>
+<h2><span>04</span><em>Ce que j'en retiens</em></h2>
+<div class="c-encadre"><span class="etiq">En une phrase</span><p>L'IA va vite ; mon travail, c'est de lui donner un cadre, une mémoire, et de garder la dernière décision.</p></div>
+<p>C'est la même logique que le moindre privilège en sécurité : on donne à l'agent juste ce qu'il faut pour travailler, et on trace ce qu'il fait.</p>
+
+</article>
+<div class="c-suite"><a href="./">← Tout le carnet</a><a href="../#contact">Une question ? Écrivez-moi →</a></div>
+</main>
+</body>
+</html>

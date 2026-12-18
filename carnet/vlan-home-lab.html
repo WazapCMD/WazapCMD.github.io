@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<script>(function () { var t; try { t = localStorage.getItem('theme'); } catch (e) {} if (t !== 'jour' && t !== 'nuit') t = 'jour'; document.documentElement.dataset.theme = t; })();</script>
+<title>Isoler mon lab dans un VLAN · Carnet · Nael Talbi</title>
+<meta name="description" content="Mes serveurs de test vivaient sur le même réseau que les téléphones et la télé de la maison. Voici comment je les ai mis à part, sans rien ouvrir sur Internet.">
+<link rel="canonical" href="https://wazapcmd.github.io/carnet/vlan-home-lab.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Isoler mon lab dans un VLAN">
+<meta property="og:description" content="Mes serveurs de test vivaient sur le même réseau que les téléphones et la télé de la maison. Voici comment je les ai mis à part, sans rien ouvrir sur Internet.">
+<meta property="og:url" content="https://wazapcmd.github.io/carnet/vlan-home-lab.html">
+<meta property="og:image" content="https://wazapcmd.github.io/img/partage.jpg">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../favicon.png">
+<link rel="preload" href="../fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css?v=46">
+<link rel="stylesheet" href="../carnet/carnet.css?v=2">
+</head>
+<body>
+<header class="c-barre">
+  <a href="../">Nael Talbi</a>
+  <nav><a href="../carnet/">Carnet</a><a class="moins" href="../#projets">Projets</a><a href="../#contact">Contact</a></nav>
+</header>
+<main class="c-page">
+<div class="c-tete">
+  <span class="etiq">Carnet · 01</span>
+  <h1>Isoler mon lab dans un VLAN</h1>
+  <p class="chapo">Mes serveurs de test vivaient sur le même réseau que les téléphones et la télé de la maison. Voici comment je les ai mis à part, sans rien ouvrir sur Internet.</p>
+  <div class="c-meta"><span>Réseau</span><span>DD-WRT · Proxmox · Tailscale</span><span>Lecture 4 min</span></div>
+</div>
+<article class="c-corps">
+<h2><span>01</span><em>Le problème</em></h2>
+<p>Un home lab, c'est fait pour casser des choses : installer, tester, recommencer. Tant que ces machines partagent le réseau de la maison, la moindre erreur (un DHCP de trop, un service mal configuré, une machine compromise) touche aussi les appareils de la famille.</p>
+<p>Je voulais deux choses : <strong>que le lab ne voie pas le réseau de la maison</strong>, et <strong>pouvoir l'administrer de partout</strong> sans ouvrir de port sur ma box.</p>
+<h2><span>02</span><em>Mes choix</em></h2>
+<ul>
+<li><strong>Un routeur Netgear passé sous DD-WRT.</strong> Le firmware d'origine ne savait pas faire de VLAN ; DD-WRT oui, avec son propre DHCP et son pare-feu.</li>
+<li><strong>Un VLAN dédié au lab</strong>, avec son propre sous-réseau. L'hyperviseur Proxmox et tous ses conteneurs vivent dedans.</li>
+<li><strong>Un troisième réseau qui n'existe que dans Proxmox</strong> : un pont virtuel sans aucun port physique, derrière une VM pfSense. C'est mon bac à sable pour m'entraîner aux règles de pare-feu.</li>
+<li><strong>Tailscale en routeur de sous-réseau</strong> sur Proxmox : depuis mon téléphone ou mon Mac, j'atteins le lab par un tunnel chiffré. Aucune redirection de port sur la box.</li>
+</ul>
+<figure class="c-figure">
+<svg viewBox="0 0 760 330" role="img" aria-label="Trois réseaux : la maison, le VLAN du lab avec Proxmox, et un réseau de test derrière pfSense ; accès distant par Tailscale">
+  <g class="fort"><rect x="300" y="12" width="160" height="44"/><text x="380" y="39">ROUTEUR DD-WRT</text></g>
+  <path d="M340 56 V96 H120 V120"/><path d="M420 56 V96 H560 V120"/>
+  <rect class="zone" x="20" y="120" width="200" height="190"/><text class="petit" x="120" y="142">RÉSEAU DE LA MAISON</text>
+  <g><rect x="45" y="160" width="150" height="38"/><text x="120" y="184">TÉLÉPHONES, TV</text></g>
+  <g><rect x="45" y="214" width="150" height="38"/><text x="120" y="238">PC, MAC</text></g>
+  <rect class="zone" x="260" y="120" width="480" height="190"/><text class="petit" x="500" y="142">VLAN DU LAB · ISOLÉ</text>
+  <g class="fort"><rect x="290" y="160" width="170" height="44"/><text x="375" y="187">PROXMOX</text></g>
+  <g><rect x="290" y="222" width="170" height="38"/><text x="375" y="246">CONTENEURS LXC</text></g>
+  <path d="M375 204 V222"/>
+  <g><rect x="510" y="160" width="200" height="44"/><text x="610" y="187">PFSENSE (VM)</text></g>
+  <path d="M460 182 H510"/>
+  <rect class="zone" x="530" y="222" width="180" height="70"/><text class="petit" x="620" y="244">RÉSEAU DE TEST</text><text class="petit" x="620" y="264">aucun port physique</text>
+  <path d="M610 204 V222"/>
+  <line class="barre-x" x1="228" y1="200" x2="252" y2="224"/><line class="barre-x" x1="252" y1="200" x2="228" y2="224"/>
+</svg>
+<figcaption>Schéma simplifié · la croix : la maison et le lab ne se voient pas</figcaption>
+</figure>
+<h2><span>03</span><em>Ce qui a coincé</em></h2>
+<p><strong>Une fois isolé, le lab n'avait plus Internet.</strong> Isoler ne veut pas dire couper : il a fallu laisser le VLAN sortir vers Internet tout en le gardant séparé du réseau de la maison. C'est la différence entre « bloquer tout » et « n'autoriser que ce qui doit passer ».</p>
+<p><strong>Un DNS forcé contourne tout.</strong> Le DNS de tout le réseau passe par AdGuard Home, dans le lab. Pourtant, mon Mac continuait d'interroger un DNS public : il avait été saisi à la main dans les réglages Wi-Fi. Une règle réseau ne sert à rien si un poste la court-circuite ; depuis, je vérifie le DNS réellement utilisé, pas celui que je crois avoir configuré.</p>
+<h2><span>04</span><em>Ce que j'en retiens</em></h2>
+<div class="c-encadre"><span class="etiq">En une phrase</span><p>Segmenter, c'est décider pour chaque flux s'il a une raison d'exister. Le reste est fermé par défaut.</p></div>
+<p>C'est exactement la logique que je retrouve en entreprise : un réseau par usage, un point d'entrée contrôlé, et un accès d'administration qui ne passe jamais par Internet en clair.</p>
+
+</article>
+<div class="c-suite"><a href="./">← Tout le carnet</a><a href="../#contact">Une question ? Écrivez-moi →</a></div>
+</main>
+</body>
+</html>

@@ -10,7 +10,7 @@ export const LANG = (() => {
 
 const EN = {
   // barre, accueil
-  'Le lab': 'The lab', 'Compétences': 'Skills', 'IA': 'AI', 'Certifs': 'Certs', 'Parcours': 'Background', 'Projets': 'Projects', 'Incidents': 'Incidents',
+  'Le lab': 'The lab', 'Compétences': 'Skills', 'IA': 'AI', 'Certifs': 'Certs', 'Parcours': 'Background', 'Projets': 'Projects', 'Carnet': 'Notebook (FR)', 'Incidents': 'Incidents',
   'CV': 'Résumé',
   'Recruteur pressé ?': 'In a hurry?',
   'Disponible dès septembre 2027 · alternance Bac+3': 'Available from September 2027 · work-study bachelor',

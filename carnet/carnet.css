@@ -1,0 +1,65 @@
+/* Carnet technique : mêmes couleurs et polices que le site (style.css), mise en page d'article. */
+.c-barre { position: sticky; top: 0; z-index: 10; display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  padding: 18px var(--marge); background: var(--fond); border-bottom: 1px solid var(--filet);
+  font: 500 12px var(--mono); letter-spacing: .06em; text-transform: uppercase; }
+.c-barre nav { display: flex; gap: 22px; }
+.c-barre a:hover { text-decoration: underline; }
+.c-page { padding: 96px var(--marge) 120px; max-width: 1240px; margin: 0 auto; }
+.c-tete { display: grid; grid-template-columns: 1fr 2fr; gap: 24px; margin-bottom: 72px; }
+.c-tete .etiq { padding-top: 10px; }
+.c-tete h1 { grid-column: 2; margin: 0; font-weight: 850; font-stretch: 125%; text-transform: uppercase; font-size: clamp(40px, 6.4vw, 104px); line-height: .86; letter-spacing: -.04em; }
+.c-tete .chapo { grid-column: 2; margin: 24px 0 0; max-width: 54ch; font-size: 19px; color: var(--gris); }
+.c-meta { grid-column: 2; display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 22px; font: 500 11.5px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--gris); }
+
+/* liste des articles */
+.c-liste { border-top: 1px solid var(--encre); }
+.c-liste a { display: grid; grid-template-columns: 64px 1.3fr 2fr 40px; gap: 24px; align-items: baseline; padding: 28px 12px; border-bottom: 1px solid var(--filet); transition: background .25s, color .25s; }
+.c-liste h2 { margin: 0; font-weight: 800; font-stretch: 112%; text-transform: uppercase; font-size: clamp(22px, 2.4vw, 34px); line-height: 1; letter-spacing: -.02em; }
+.c-liste p { margin: 0; font-size: 16px; color: var(--gris); }
+.c-liste .fl { font-size: 26px; justify-self: end; }
+@media (hover: hover) { .c-liste a:hover { background: var(--encre); color: var(--fond); } .c-liste a:hover p, .c-liste a:hover .etiq { color: var(--fond); opacity: .75; } }
+
+/* article */
+.c-corps { display: grid; grid-template-columns: 1fr 2fr; gap: 24px; }
+.c-corps > * { grid-column: 2; }
+.c-corps h2 { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 2fr; gap: 24px; margin: 64px 0 18px; padding-top: 18px; border-top: 1px solid var(--encre);
+  font-weight: 800; font-stretch: 112%; text-transform: uppercase; font-size: clamp(22px, 2.2vw, 30px); line-height: 1.05; letter-spacing: -.01em; }
+.c-corps h2 span { font: 500 11.5px var(--mono); letter-spacing: .08em; color: var(--gris); padding-top: 8px; }
+.c-corps p, .c-corps li { font-size: 17.5px; line-height: 1.65; max-width: 64ch; }
+.c-corps p { margin: 0 0 16px; }
+.c-corps ul, .c-corps ol { margin: 0 0 18px; padding-left: 22px; }
+.c-corps li { margin-bottom: 8px; }
+.c-corps code { font: 500 .88em var(--mono); border: 1px solid var(--filet); padding: 1px 6px; }
+.c-corps strong { font-weight: 650; }
+.c-figure { margin: 28px 0 32px; padding: 24px; border: 1px solid var(--encre); background: var(--carte); }
+.c-figure svg { display: block; width: 100%; height: auto; }
+.c-figure svg rect { fill: var(--fond); stroke: var(--encre); stroke-width: 1.4; }
+.c-figure svg .fort rect { fill: var(--encre); }
+.c-figure svg .fort text { fill: var(--fond); }
+.c-figure svg .zone { fill: none; stroke: var(--encre); stroke-dasharray: 4 5; stroke-width: 1.2; }
+.c-figure svg text { fill: var(--encre); font: 600 13px var(--mono); letter-spacing: .04em; text-anchor: middle; }
+.c-figure svg text.petit { font-size: 11px; font-weight: 500; fill: var(--gris); }
+.c-figure svg text.gauche { text-anchor: start; }
+.c-figure svg path, .c-figure svg line { fill: none; stroke: var(--encre); stroke-width: 1.5; }
+.c-figure svg .barre-x { stroke-width: 2.2; }
+.c-figure figcaption { margin-top: 14px; font: 500 11.5px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--gris); }
+.c-encadre { margin: 24px 0 28px; padding: 20px 24px; background: var(--encre); color: var(--fond); }
+.c-encadre .etiq { color: var(--sur-encre-gris); display: block; margin-bottom: 8px; }
+.c-encadre p { margin: 0; max-width: 60ch; }
+.c-suite { margin-top: 96px; padding-top: 18px; border-top: 1px solid var(--encre); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font: 500 12px var(--mono); letter-spacing: .06em; text-transform: uppercase; }
+.c-suite a:hover { text-decoration: underline; }
+
+@media (max-width: 900px) {
+  .c-page { padding-top: 56px; }
+  .c-tete, .c-corps, .c-corps h2 { grid-template-columns: 1fr; }
+  .c-tete h1, .c-tete .chapo, .c-meta, .c-corps > * { grid-column: 1; }
+  .c-corps h2 { gap: 6px; }
+  .c-liste a { grid-template-columns: 40px 1fr; gap: 6px 14px; }
+  .c-liste p { grid-column: 2; }
+  .c-liste .fl { display: none; }
+  .c-figure { padding: 14px; }
+  .c-barre nav a.moins { display: none; }
+}
+.c-corps h2 { text-align: left; }
+.c-corps h2 em { font-style: normal; grid-column: 2; }
+@media (max-width: 900px) { .c-corps h2 em { grid-column: 1; } }

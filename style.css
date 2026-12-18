@@ -671,3 +671,29 @@ html[data-theme="nuit"] .theme-btn .soleil { display: block; }
 @media (prefers-reduced-motion: reduce) { .dispo .led::after { animation: none; } }
 @media (max-width: 900px) { .dispo { font-size: 11px; } }
 
+
+/* ===== v14 : peaufinage discret ===== */
+/* titres sans mot orphelin, paragraphes mieux coupés (navigateurs récents ; ignoré ailleurs) */
+h1, h2, h3, .geant { text-wrap: balance; }
+p, li, dd { text-wrap: pretty; }
+/* chiffres qui ne « dansent » pas quand ils changent */
+#heure, #labCompteur, .chiffres b, .compteur { font-variant-numeric: tabular-nums; }
+/* repère clair pour la navigation au clavier, invisible à la souris */
+:focus-visible { outline: 2px solid var(--encre); outline-offset: 3px; }
+.ligne:focus-visible, details.projet summary:focus-visible { outline-offset: -2px; }
+/* liens soulignés : trait un peu plus fin et décollé du texte */
+.souligne, .bloc p a { text-decoration-thickness: 1px; text-underline-offset: .22em; }
+/* téléphone : moins de vide entre les sections, la page est plus courte à parcourir */
+@media (max-width: 900px) {
+  .bloc { padding-top: 92px; padding-bottom: 76px; }
+  .bloc-tete { margin-bottom: 40px; }
+}
+/* écran tactile : toutes les zones à toucher font au moins 44 px */
+@media (pointer: coarse) {
+  .presse-btn, .langue, .theme-btn { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
+  .theme-btn { min-width: 44px; }
+  .lab .titre-lab .passer { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 8px; margin-block: -12px; }
+  .socle a.ouvrir { padding: 12px 0; }
+  .terminal-index button { min-height: 44px; }
+  .souligne { display: inline-block; padding-block: 10px; margin-block: -10px; }
+}

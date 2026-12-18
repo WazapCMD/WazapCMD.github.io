@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<script>(function () { var t; try { t = localStorage.getItem('theme'); } catch (e) {} if (t !== 'jour' && t !== 'nuit') t = 'jour'; document.documentElement.dataset.theme = t; })();</script>
+<title>Sauvegarder chaque nuit, et ce qu&#x27;une panne m&#x27;a appris · Carnet · Nael Talbi</title>
+<meta name="description" content="Mes machines sont sauvegardées toutes les nuits à 2 h. Une coupure de huit heures m&#x27;a montré ce qui manquait encore.">
+<link rel="canonical" href="https://wazapcmd.github.io/carnet/sauvegardes-et-panne.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Sauvegarder chaque nuit, et ce qu&#x27;une panne m&#x27;a appris">
+<meta property="og:description" content="Mes machines sont sauvegardées toutes les nuits à 2 h. Une coupure de huit heures m&#x27;a montré ce qui manquait encore.">
+<meta property="og:url" content="https://wazapcmd.github.io/carnet/sauvegardes-et-panne.html">
+<meta property="og:image" content="https://wazapcmd.github.io/img/partage.jpg">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../favicon.png">
+<link rel="preload" href="../fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css?v=46">
+<link rel="stylesheet" href="../carnet/carnet.css?v=2">
+</head>
+<body>
+<header class="c-barre">
+  <a href="../">Nael Talbi</a>
+  <nav><a href="../carnet/">Carnet</a><a class="moins" href="../#projets">Projets</a><a href="../#contact">Contact</a></nav>
+</header>
+<main class="c-page">
+<div class="c-tete">
+  <span class="etiq">Carnet · 02</span>
+  <h1>Sauvegarder chaque nuit, et ce qu'une panne m'a appris</h1>
+  <p class="chapo">Mes machines sont sauvegardées toutes les nuits à 2 h. Une coupure de huit heures m'a montré ce qui manquait encore.</p>
+  <div class="c-meta"><span>Sauvegarde · supervision</span><span>Proxmox Backup Server · Uptime Kuma</span><span>Lecture 4 min</span></div>
+</div>
+<article class="c-corps">
+<h2><span>01</span><em>La mise en place</em></h2>
+<ul>
+<li><strong>Proxmox Backup Server</strong> tourne dans un conteneur et sauvegarde chaque machine du lab <strong>toutes les nuits à 2 h</strong>.</li>
+<li><strong>Un disque rien que pour les sauvegardes</strong> : un NVMe séparé du SSD qui porte les systèmes. Si le disque système meurt, les sauvegardes restent.</li>
+<li><strong>Une alerte en cas d'échec</strong> : une sauvegarde qui rate envoie un message sur Discord. Une sauvegarde silencieuse qui échoue depuis trois semaines, c'est pire que pas de sauvegarde du tout.</li>
+</ul>
+<p>Premier piège, matériel : le NVMe n'apparaissait pas. Le contrôleur de stockage du PC était réglé dans le BIOS sur un mode que Linux ne gérait pas ; repassé en AHCI, le disque est apparu.</p>
+<h2><span>02</span><em>La panne</em></h2>
+<p>Un après-midi, le serveur s'est coupé net, sans doute une coupure électrique, et il est resté éteint près de huit heures. Au retour du courant, tout est reparti tout seul : conteneurs, services, sauvegardes.</p>
+<p>Bonne nouvelle, mais la vraie leçon était ailleurs : <strong>je n'ai reçu aucune alerte</strong>. Uptime Kuma, qui surveille mes services, tourne… sur ce même serveur. Quand l'hôte tombe, la supervision tombe avec lui.</p>
+<figure class="c-figure">
+<svg viewBox="0 0 760 230" role="img" aria-label="La supervision et les sauvegardes vivent sur le même serveur que ce qu'elles protègent : s'il tombe, tout tombe ensemble">
+  <rect class="zone" x="20" y="20" width="460" height="190"/><text class="petit" x="250" y="42">UN SEUL SERVEUR PHYSIQUE</text>
+  <g><rect x="45" y="62" width="130" height="40"/><text x="110" y="87">SERVICES</text></g>
+  <g><rect x="185" y="62" width="130" height="40"/><text x="250" y="87">KUMA</text></g>
+  <g><rect x="325" y="62" width="130" height="40"/><text x="390" y="87">SAUVEGARDES</text></g>
+  <text class="petit" x="250" y="140">si l'hôte s'arrête, les trois s'arrêtent</text>
+  <text class="petit" x="250" y="160">et personne ne prévient</text>
+  <path d="M480 115 H560"/>
+  <g class="fort"><rect x="560" y="70" width="180" height="40"/><text x="650" y="95">SONDE EXTERNE</text></g>
+  <g><rect x="560" y="122" width="180" height="40"/><text x="650" y="147">COPIE HORS SITE</text></g>
+  <text class="petit" x="650" y="190">ce qu'il manque</text>
+</svg>
+<figcaption>Ce que la panne a révélé</figcaption>
+</figure>
+<h2><span>03</span><em>Ce que je corrige</em></h2>
+<ol>
+<li><strong>Surveiller depuis l'extérieur.</strong> Une sonde qui vit ailleurs que sur le serveur, pour être prévenu quand c'est l'hôte entier qui tombe.</li>
+<li><strong>Une copie hors du serveur.</strong> Aujourd'hui les sauvegardes sont sur un autre disque, mais dans la même machine. La règle 3-2-1 dit : 3 copies, sur 2 supports différents, dont 1 ailleurs. Il me manque le « 1 ailleurs ».</li>
+</ol>
+<h2><span>04</span><em>Ce que j'en retiens</em></h2>
+<div class="c-encadre"><span class="etiq">En une phrase</span><p>Un outil de surveillance ne doit jamais dépendre de ce qu'il surveille.</p></div>
+<p>La panne n'a rien cassé, mais elle a montré un angle mort. C'est le genre d'incident que je préfère vivre chez moi qu'en production.</p>
+
+</article>
+<div class="c-suite"><a href="./">← Tout le carnet</a><a href="../#contact">Une question ? Écrivez-moi →</a></div>
+</main>
+</body>
+</html>

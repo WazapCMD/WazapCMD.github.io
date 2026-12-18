@@ -1,5 +1,5 @@
 // Portfolio perso : visite du lab (défilement épinglé), horloge, apparitions, aperçus des projets.
-import { LANG, t, traduirePage } from './i18n.js?v=40';
+import { LANG, t, traduirePage } from './i18n.js?v=41';
 traduirePage();
 const L = o => o[LANG];
 
