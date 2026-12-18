@@ -671,13 +671,3 @@ html[data-theme="nuit"] .theme-btn .soleil { display: block; }
 @media (prefers-reduced-motion: reduce) { .dispo .led::after { animation: none; } }
 @media (max-width: 900px) { .dispo { font-size: 11px; } }
 
-.competences-grille { border-top: 1px solid var(--encre); border-bottom: 1px solid var(--filet); }
-.competences-grille .case { min-height: 230px; padding: 22px 24px 24px; }
-.competences-grille h3 { margin: 0; font-weight: 800; font-stretch: 112%; text-transform: uppercase; font-size: clamp(22px, 2.4vw, 34px); letter-spacing: -.02em; line-height: 1; }
-.competences-grille p { font-size: 16px; max-width: 46ch; }
-.competences-grille .outils-liste { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--filet); font: 500 12px/1.6 var(--mono); letter-spacing: .03em; color: var(--gris); }
-.competences-grille .noire .outils-liste { color: var(--sur-encre-gris); border-color: rgba(127, 127, 127, .35); }
-.competences-grille .lien .moyen { font-size: clamp(24px, 2.6vw, 36px); }
-/* l'apparition au défilement garde sa transition, le survol du lien aussi */
-.competences-grille .rv { transition: opacity .8s ease, transform .9s cubic-bezier(.2, .8, .1, 1), background .25s, color .25s; }
-@media (max-width: 900px) { .competences-grille .case { min-height: 0; padding: 18px 16px 20px; gap: 10px; } .competences-grille p { font-size: 15px; } }
