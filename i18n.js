@@ -13,6 +13,8 @@ const EN = {
   'Le lab': 'The lab', 'Compétences': 'Skills', 'IA': 'AI', 'Certifs': 'Certs', 'Parcours': 'Background', 'Projets': 'Projects', 'Incidents': 'Incidents',
   'CV': 'Résumé',
   'Recruteur pressé ?': 'In a hurry?',
+  'Disponible dès septembre 2027 · alternance Bac+3': 'Available from September 2027 · work-study bachelor',
+  "Où je l'ai prouvé": 'Where I proved it', 'Voir mes projets': 'See my projects',
   'EN': 'FR', 'English version': 'Version française',
   'Maquette 3D de mon home lab : une baie avec un routeur, un hyperviseur et ses machines': '3D model of my home lab: a rack with a router, a hypervisor and its machines',
   'Métier': 'Field', 'Systèmes, réseaux et IA appliquée, en formation': 'Systems, networks and applied AI, in training',

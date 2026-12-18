@@ -1,6 +1,6 @@
 // Home lab en 3D : une baie « maquette d'architecte » (blanc mat, arêtes noires, voyants).
 // Chaque unité = une machine réelle du lab. Rendu à la demande, pause hors écran.
-import * as THREE from './vendor/three.module.js';
+import * as THREE from './vendor/three.module.js?v=min';
 
 export function creerLab(canvas, unites) {
   let renderer;

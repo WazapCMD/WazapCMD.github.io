@@ -650,3 +650,26 @@ html[data-theme="nuit"] .theme-btn .lune { display: none; }
 html[data-theme="nuit"] .theme-btn .soleil { display: block; }
 @media (hover: hover) { .theme-btn:hover { border-color: var(--encre); } }
 @media (max-width: 900px) { .theme-btn { width: 38px; height: 36px; } }
+
+/* ===== v13 : bandeau « Disponible » + compétences en bento ===== */
+.accueil { grid-template-rows: 1fr auto auto; }
+.dispo {
+  position: relative; z-index: 3; justify-self: start;
+  display: flex; align-items: center; gap: 10px; margin: 0 0 14px;
+  font: 500 12px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--gris);
+}
+.dispo .led { position: relative; flex: none; width: 8px; height: 8px; border-radius: 50%; background: #2fbf5b; }
+.dispo .led::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: inherit; animation: led 2.4s ease-out infinite; }
+@media (prefers-reduced-motion: reduce) { .dispo .led::after { animation: none; } }
+@media (max-width: 900px) { .dispo { font-size: 11px; } }
+
+.competences-grille { border-top: 1px solid var(--encre); border-bottom: 1px solid var(--filet); }
+.competences-grille .case { min-height: 230px; padding: 22px 24px 24px; }
+.competences-grille h3 { margin: 0; font-weight: 800; font-stretch: 112%; text-transform: uppercase; font-size: clamp(22px, 2.4vw, 34px); letter-spacing: -.02em; line-height: 1; }
+.competences-grille p { font-size: 16px; max-width: 46ch; }
+.competences-grille .outils-liste { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--filet); font: 500 12px/1.6 var(--mono); letter-spacing: .03em; color: var(--gris); }
+.competences-grille .noire .outils-liste { color: var(--sur-encre-gris); border-color: rgba(127, 127, 127, .35); }
+.competences-grille .lien .moyen { font-size: clamp(24px, 2.6vw, 36px); }
+/* l'apparition au défilement garde sa transition, le survol du lien aussi */
+.competences-grille .rv { transition: opacity .8s ease, transform .9s cubic-bezier(.2, .8, .1, 1), background .25s, color .25s; }
+@media (max-width: 900px) { .competences-grille .case { min-height: 0; padding: 18px 16px 20px; gap: 10px; } .competences-grille p { font-size: 15px; } }

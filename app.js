@@ -1,6 +1,6 @@
 // Portfolio perso : visite du lab (défilement épinglé), horloge, apparitions, aperçus des projets.
-import { creerLab } from './lab3d.js?v=35';
-import { LANG, t, traduirePage } from './i18n.js?v=37';
+import { creerLab } from './lab3d.js?v=36';
+import { LANG, t, traduirePage } from './i18n.js?v=39';
 traduirePage();
 const L = o => o[LANG];
 
