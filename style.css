@@ -697,3 +697,20 @@ p, li, dd { text-wrap: pretty; }
   .terminal-index button { min-height: 44px; }
   .souligne { display: inline-block; padding-block: 10px; margin-block: -10px; }
 }
+
+/* ===== v-liens : liens de chaque projet ===== */
+.fiche > .liens-projet { grid-column: 2 / -1; border-top: 0; padding-top: 22px; display: flex; flex-wrap: wrap; gap: 10px; animation-delay: .18s; }
+.lien-projet { display: inline-flex; align-items: baseline; gap: 12px; padding: 11px 16px; border: 1px solid var(--encre); font-weight: 600; font-size: 15px; transition: background .2s, color .2s; }
+.lien-projet .etiq { font-size: 10.5px; }
+.lien-projet:hover { background: var(--encre); color: var(--fond); }
+.lien-projet:hover .etiq { color: var(--fond); }
+.liens-projet .prive { padding: 11px 0; }
+@media (max-width: 900px) { .fiche > .liens-projet { grid-column: auto; padding-top: 4px; } .lien-projet { width: 100%; } }
+.en-ligne { margin-top: 56px; }
+.en-ligne-liste { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--encre); margin-top: 14px; }
+.en-ligne-liste a { display: flex; flex-direction: column; gap: 10px; padding: 24px 20px 28px; transition: background .2s, color .2s; }
+.en-ligne-liste a + a { border-left: 1px solid var(--filet); }
+.en-ligne-liste b { font-weight: 850; font-stretch: 125%; text-transform: uppercase; font-size: clamp(26px, 3vw, 44px); line-height: .9; letter-spacing: -.035em; }
+.en-ligne-liste a:hover { background: var(--encre); color: var(--fond); }
+.en-ligne-liste a:hover .etiq { color: var(--fond); }
+@media (max-width: 900px) { .en-ligne-liste { grid-template-columns: 1fr 1fr; } .en-ligne-liste a:nth-child(3) { border-left: 0; } .en-ligne-liste a:nth-child(n+3) { border-top: 1px solid var(--filet); } }

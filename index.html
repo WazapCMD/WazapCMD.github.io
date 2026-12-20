@@ -40,7 +40,7 @@
 <link rel="preload" href="fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="modulepreload" href="lab3d.js?v=37">
 <link rel="modulepreload" href="vendor/three.module.js?v=min">
-<link rel="stylesheet" href="style.css?v=46">
+<link rel="stylesheet" href="style.css?v=47">
 </head>
 <body>
 
@@ -77,7 +77,7 @@
     <div class="case chiffre"><b>10</b><span class="etiq">machines dans mon home lab</span></div>
     <div class="case large"><span class="etiq">Mes points forts</span><ul><li><b>Systèmes</b> Proxmox, Windows Server, AD</li><li><b>Réseaux</b> VLAN, pfSense, DNS</li><li><b>IA appliquée</b> agents encadrés</li></ul></div>
     <div class="case chiffre"><b>4</b><span class="etiq">certifications · CCNA en cours</span></div>
-    <a class="case lien" href="#projets" data-fermer><span class="etiq">Ce que j'ai construit</span><p class="moyen">6 projets, du home lab à Phocelia</p><span class="fleche" aria-hidden="true">→</span></a>
+    <a class="case lien" href="#projets" data-fermer><span class="etiq">Ce que j'ai construit</span><p class="moyen">7 projets, du home lab à Phocelia</p><span class="fleche" aria-hidden="true">→</span></a>
     <a class="case lien large" href="CV_Nael_Talbi.pdf" download><span class="etiq">PDF · 1 page</span><p class="moyen">Télécharger mon CV</p><span class="fleche" aria-hidden="true">↓</span></a>
     <a class="case lien large" href="mailto:talbinael10@gmail.com"><span class="etiq">Me joindre</span><p class="moyen">talbinael10@gmail.com</p><span class="fleche" aria-hidden="true">→</span></a>
   </div>
@@ -343,7 +343,7 @@
     <div class="bloc-tete">
       <span class="etiq rv">07 · Projets</span>
       <h2 class="rv">Ce que j'ai construit</h2>
-      <p class="intro rv">Ouvrez une fiche pour voir mon rôle, les outils et le résultat.</p>
+      <p class="intro rv">Ouvrez une fiche pour voir mon rôle, les outils, le résultat et les liens.</p>
     </div>
     <div class="lignes">
       <details class="projet rv">
@@ -352,6 +352,8 @@
           <div><span class="etiq">Mon rôle</span><p>Tout : récupérer le PC, installer l'hyperviseur, découper le réseau, monter chaque service, le superviser et le sauvegarder.</p></div>
           <div><span class="etiq">Outils</span><p>Proxmox VE, LXC, DD-WRT, AdGuard Home, Uptime Kuma, Proxmox Backup Server, Caddy, GLPI, pfSense, Windows Server, Tailscale</p></div>
           <div><span class="etiq">Résultat</span><p>10 machines dans un VLAN isolé, des noms en HTTPS, une sauvegarde chaque nuit et une alerte dès qu'un service tombe.</p></div>
+          <div class="liens-projet"><a class="lien-projet" href="carnet/vlan-home-lab.html"><span class="etiq">Article</span>Isoler mon lab dans un VLAN <span aria-hidden="true">→</span></a><a class="lien-projet" href="carnet/sauvegardes-et-panne.html"><span class="etiq">Article</span>Sauvegarder chaque nuit <span aria-hidden="true">→</span></a></div>
+          <div class="liens-projet"><a class="lien-projet" href="https://www.phocelia.fr" target="_blank" rel="noopener"><span class="etiq">Site</span>phocelia.fr <span aria-hidden="true">↗</span></a></div>
         </div>
       </details>
       <details class="projet rv">
@@ -360,6 +362,7 @@
           <div><span class="etiq">Mon rôle</span><p>Concevoir et écrire une application web pour piloter mon lab depuis un seul écran.</p></div>
           <div><span class="etiq">Outils</span><p>Application web et API maison sur Proxmox, Anime.js, HTTPS interne</p></div>
           <div><span class="etiq">Résultat</span><p>État en direct toutes les 5 secondes, historique sur 24 h et 7 jours, journaux, mises à jour, et actions sur les machines avec confirmation obligatoire.</p></div>
+          <div class="liens-projet"><span class="prive etiq">Outil privé, sur mon réseau · démonstration en entretien</span></div>
         </div>
       </details>
       <details class="projet rv">
@@ -368,6 +371,7 @@
           <div><span class="etiq">Mon rôle</span><p>Monter et administrer l'informatique d'une entreprise fictive, de l'annuaire au pare-feu.</p></div>
           <div><span class="etiq">Outils</span><p>Proxmox, 2 contrôleurs Active Directory, DNS, DHCP, GLPI, Zabbix, FOG, XiVO, UniFi, Artica, pfSense</p></div>
           <div><span class="etiq">Résultat</span><p>10 machines dans un domaine, administrées à distance par clés SSH, avec une procédure écrite pour chaque service.</p></div>
+          <div class="liens-projet"><span class="prive etiq">Labo d’école · procédures montrées en entretien</span></div>
         </div>
       </details>
       <details class="projet rv">
@@ -376,6 +380,7 @@
           <div><span class="etiq">Mon rôle</span><p>Créer un espace privé dans une page web statique, sans serveur, déchiffré seulement avec un code.</p></div>
           <div><span class="etiq">Outils</span><p>WebCrypto, PBKDF2 (600 000 itérations), AES-256-GCM, Python pour le chiffrement</p></div>
           <div><span class="etiq">Résultat</span><p>Des générateurs de scripts PowerShell, Cisco et Bash, à remplir puis copier, sans aucun secret stocké.</p></div>
+          <div class="liens-projet"><span class="prive etiq">Espace privé, protégé par un code · démonstration en entretien</span></div>
         </div>
       </details>
       <details class="projet rv">
@@ -384,16 +389,35 @@
           <div><span class="etiq">Mon rôle</span><p>Mettre des agents d'IA au travail sur mes serveurs et mes projets, sans jamais leur confier un secret.</p></div>
           <div><span class="etiq">Outils</span><p>Claude Code, Codex, Gemini, Obsidian, scripts branchés sur les événements de l'agent, SSH par clé dédiée</p></div>
           <div><span class="etiq">Résultat</span><p>Des règles lues avant chaque action, un journal tenu à jour tout seul, un second avis en lecture seule. L'IA exécute, je décide.</p></div>
+          <div class="liens-projet"><a class="lien-projet" href="carnet/agents-ia-lxc.html"><span class="etiq">Article</span>Piloter des agents IA depuis un conteneur <span aria-hidden="true">→</span></a></div>
         </div>
       </details>
       <details class="projet rv">
-        <summary><span class="etiq">06</span><h3>Phocelia</h3><span class="etiq">2026 →</span><span class="plus" aria-hidden="true"></span></summary>
+        <summary><span class="etiq">06</span><h3>Hilo</h3><span class="etiq">macOS</span><span class="plus" aria-hidden="true"></span></summary>
+        <div class="fiche">
+          <div><span class="etiq">Mon rôle</span><p>Concevoir, coder et publier une application Mac qui transforme l'encoche de l'écran en « Dynamic Island » : musique, vidéos, minuteurs, fichiers, AirPods.</p></div>
+          <div><span class="etiq">Outils</span><p>Swift, SwiftUI, AppKit, AppleScript, signature de code, GitHub Actions, GitHub Pages, Three.js</p></div>
+          <div><span class="etiq">Résultat</span><p>Une application gratuite utilisée par mes proches, mise à jour en un clic et vérifiée (SHA-256 et signature) avant chaque installation.</p></div>
+          <div class="liens-projet"><a class="lien-projet" href="https://wazapcmd.github.io/Hilo/" target="_blank" rel="noopener"><span class="etiq">Site</span>Hilo, vidéo et installation <span aria-hidden="true">↗</span></a><a class="lien-projet" href="https://github.com/WazapCMD/Hilo" target="_blank" rel="noopener"><span class="etiq">Code</span>Le dépôt GitHub <span aria-hidden="true">↗</span></a></div>
+        </div>
+      </details>
+      <details class="projet rv">
+        <summary><span class="etiq">07</span><h3>Phocelia</h3><span class="etiq">2026 →</span><span class="plus" aria-hidden="true"></span></summary>
         <div class="fiche">
           <div><span class="etiq">Mon rôle</span><p>Cofondateur : l'offre infrastructure et sécurité, et le site de l'entreprise.</p></div>
           <div><span class="etiq">Outils</span><p>Three.js, HTML et CSS à la main, hébergement OVHcloud, référencement</p></div>
-          <div><span class="etiq">Résultat</span><p>Un site en ligne avec une maquette 3D, des pages de services et une démonstration en direct. <a class="souligne" href="https://www.phocelia.fr" target="_blank" rel="noopener">phocelia.fr ↗</a></p></div>
+          <div><span class="etiq">Résultat</span><p>Un site en ligne avec une maquette 3D, des pages de services et une démonstration en direct.</p></div>
         </div>
       </details>
+    </div>
+    <div class="en-ligne rv">
+      <span class="etiq">À ouvrir tout de suite</span>
+      <div class="en-ligne-liste">
+        <a href="https://wazapcmd.github.io/Hilo/" target="_blank" rel="noopener"><b>Hilo</b><span class="etiq">Application Mac ↗</span></a>
+        <a href="https://www.phocelia.fr" target="_blank" rel="noopener"><b>Phocelia</b><span class="etiq">Site de l'entreprise ↗</span></a>
+        <a href="carnet/"><b>Carnet</b><span class="etiq">3 articles techniques →</span></a>
+        <a href="https://github.com/WazapCMD" target="_blank" rel="noopener"><b>GitHub</b><span class="etiq">Mon code ↗</span></a>
+      </div>
     </div>
   </section>
 
