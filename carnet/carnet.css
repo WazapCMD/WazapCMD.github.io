@@ -1,4 +1,5 @@
-/* Carnet technique : mêmes couleurs et polices que le site (style.css), mise en page d'article. */
+/* Carnet technique : base.css (socle de la première version du site) + cette feuille, sur fond blanc comme le site. */
+:root { --fond: #fff; --fond-2: #f1f1f2; --carte: #fff; }
 .c-barre { position: sticky; top: 0; z-index: 10; display: flex; justify-content: space-between; align-items: center; gap: 16px;
   padding: 18px var(--marge); background: var(--fond); border-bottom: 1px solid var(--filet);
   font: 500 12px var(--mono); letter-spacing: .06em; text-transform: uppercase; }
