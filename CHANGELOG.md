@@ -1,5 +1,9 @@
 # Journal des versions
 
+## 24 décembre 2026 — L’Œil 8.8
+
+Présentation française et anglaise de L’Œil comme outil pour améliorer les prompts et corriger les textes.
+
 ## v2.2, 24 décembre 2026 : L'Œil
 
 - « Mes projets avec l'IA » : L'Œil prend la place de « La prochaine », avec son œil en caractères, animé en 3D.
