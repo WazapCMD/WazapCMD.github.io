@@ -3,6 +3,7 @@
 ## v2.2, 24 décembre 2026 : L'Œil
 
 - « Mes projets avec l'IA » : L'Œil prend la place de « La prochaine », avec son œil en caractères, animé en 3D.
+- L'Œil a aussi sa fiche dans « Projets », et une présentation plus claire.
 
 ## v2.1, 22 décembre 2026 : version anglaise
 
