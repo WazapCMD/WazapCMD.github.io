@@ -18,6 +18,8 @@ Le site s'ouvre sur mon home lab en 3D : une baie de serveurs qu'on fait tourner
 - **Un terminal** : tapez `help`.
 - **[Le carnet](https://wazapcmd.github.io/carnet/)** : trois articles techniques sur le lab.
 
+Le site est en français et en [anglais](https://wazapcmd.github.io/?lang=en). Le CV et le carnet sont en français.
+
 ## Fabrication
 
 - HTML, CSS et JavaScript, sans framework ni étape de compilation. Conçu par moi, codé avec Claude Code.

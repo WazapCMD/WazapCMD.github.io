@@ -7,6 +7,11 @@
 <title>Nael Talbi · Systèmes, réseaux, IA</title>
 <meta name="description" content="Nael Talbi, systèmes, réseaux et IA appliquée, en formation à Marseille. Mon home lab Proxmox en 3D, à démonter machine par machine, et mes projets.">
 <link rel="canonical" href="https://wazapcmd.github.io/">
+<link rel="alternate" hreflang="fr" href="https://wazapcmd.github.io/">
+<link rel="alternate" hreflang="en" href="https://wazapcmd.github.io/?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://wazapcmd.github.io/">
+<!-- En anglais, la page reste invisible le temps d'être traduite (4 s au plus) -->
+<script>(function(d){try{var l=new URLSearchParams(location.search).get('lang')||localStorage.getItem('lang');if(l==='en'){d.classList.add('traduction');setTimeout(function(){d.classList.remove('traduction')},4000)}}catch(e){}})(document.documentElement)</script>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon.png" type="image/png" sizes="180x180">
 <link rel="apple-touch-icon" href="favicon.png">
@@ -30,10 +35,10 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=1">
+<link rel="stylesheet" href="css/site.css?v=2">
 <!-- Un seul endroit pour les versions : après une modification, augmenter le numéro du fichier -->
-<script type="importmap">{"imports":{"./js/scene.js":"./js/scene.js?v=1","./js/objets.js":"./js/objets.js?v=1","./js/outils3d.js":"./js/outils3d.js?v=1","./js/donnees.js":"./js/donnees.js?v=1","./js/terminal.js":"./js/terminal.js?v=1"}}</script>
-<link rel="modulepreload" href="js/main.js?v=1">
+<script type="importmap">{"imports":{"./js/scene.js":"./js/scene.js?v=1","./js/objets.js":"./js/objets.js?v=3","./js/oeil.js":"./js/oeil.js?v=1","./js/outils3d.js":"./js/outils3d.js?v=1","./js/donnees.js":"./js/donnees.js?v=2","./js/terminal.js":"./js/terminal.js?v=2","./js/langue.js":"./js/langue.js?v=1","./js/en.js":"./js/en.js?v=2"}}</script>
+<link rel="modulepreload" href="js/main.js?v=2">
 <link rel="modulepreload" href="vendor/three.module.js?v=min">
 <link rel="modulepreload" href="vendor/three.core.js">
 </head>
@@ -49,6 +54,7 @@
   <nav class="ile-menu" id="ileMenu" aria-label="Navigation">
     <a href="#haut">Accueil</a><a href="#lab" data-film="lab">La baie</a><a href="#competences" data-film="competences">Compétences</a><a href="#projets">Projets</a><a href="#ia">Projets avec l'IA</a><a href="#certifs">Certifications</a><a href="#parcours">Parcours</a><a href="#terminal">Terminal</a><a href="carnet/">Carnet</a><a href="#contact">Contact</a>
     <a class="ile-cv" href="CV_Nael_Talbi.pdf" download>Télécharger mon CV</a>
+    <a class="ile-langue" data-langue="long" href="?lang=en" hreflang="en" lang="en">English version</a>
   </nav>
   <div class="ile-lecteur" aria-hidden="true">
     <span class="pochette"><svg viewBox="0 0 24 24"><path d="M9 17.5V6l10-2v11.5M9 17.5a2.5 2.5 0 1 1-2.5-2.5A2.5 2.5 0 0 1 9 17.5zm10-2a2.5 2.5 0 1 1-2.5-2.5 2.5 2.5 0 0 1 2.5 2.5z"/></svg></span>
@@ -56,6 +62,8 @@
     <span class="egal"><i></i><i></i><i></i><i></i><i></i></span>
   </div>
 </header>
+
+<a class="langue" data-langue="court" href="?lang=en" hreflang="en" lang="en" aria-label="EN, English version">EN</a>
 
 <div class="fond" aria-hidden="true">
   <div class="nom" id="nom"><span class="g" id="nomG">Nael</span><span class="d" id="nomD">Talbi</span></div>
@@ -141,11 +149,11 @@
 <!-- MES PROJETS AVEC L'IA : trois objets qui glissent -->
 <section class="cubes" id="ia" aria-label="Mes projets avec l'IA">
   <div class="ecran">
-    <div class="cubes-tete"><h2>Mes projets avec l'IA</h2><div class="themes" id="themes" role="group" aria-label="Choisir un projet"><button type="button">Ce portfolio</button><button type="button">Hilo</button><button type="button">La prochaine</button></div></div>
+    <div class="cubes-tete"><h2>Mes projets avec l'IA</h2><div class="themes" id="themes" role="group" aria-label="Choisir un projet"><button type="button">Ce portfolio</button><button type="button">Hilo</button><button type="button">L'Œil</button></div></div>
     <div class="actes" id="actes">
       <article class="acte"><h3>Ce portfolio</h3><p>La baie 3D, l'escalier de serveurs et ces objets : pensés par moi, codés avec Claude Code. Sans modèle tout fait, sans traceur.</p><p class="outils">Three.js, WebGL, HTML et CSS, Claude Code</p><p class="liens"><a href="https://github.com/WazapCMD" target="_blank" rel="noopener">Mon GitHub</a><a href="carnet/agents-ia-lxc.html">Comment je pilote mes agents</a></p></article>
       <article class="acte"><h3>Hilo</h3><p>Une application Mac gratuite qui transforme l'encoche en Dynamic Island : musique, vidéos, minuteurs, fichiers, presse-papiers. Regardez en haut de l'écran.</p><p class="outils">Swift, SwiftUI, AppKit, GitHub Actions</p><p class="liens"><a href="https://wazapcmd.github.io/Hilo/" target="_blank" rel="noopener">Voir Hilo et l'installer</a><a href="https://github.com/WazapCMD/Hilo" target="_blank" rel="noopener">Le code</a></p></article>
-      <article class="acte"><h3>La prochaine</h3><p>Une nouvelle application est en préparation. Les pièces s'assemblent : elle arrivera ici.</p><p class="outils"><span class="led" aria-hidden="true"></span> En cours de construction</p></article>
+      <article class="acte"><h3>L'Œil</h3><p>Une application pour mieux utiliser son IA : elle précise la demande, vérifie les réponses avec leurs sources et repère les erreurs d'un document.</p><p class="outils">Python, JavaScript, Swift, Claude Code. Mac et Linux, en bêta</p><p class="liens"><a href="https://wazapcmd.github.io/L-Oeil/" target="_blank" rel="noopener">Voir L'Œil et rejoindre la bêta</a></p></article>
     </div>
   </div>
 </section>
@@ -206,6 +214,6 @@
   <p class="pied">Nael Talbi, Marseille. Conçu par moi, codé avec l'IA. Aucun traceur.</p>
 </section>
 </main>
-<script type="module" src="js/main.js?v=1"></script>
+<script type="module" src="js/main.js?v=2"></script>
 </body>
 </html>

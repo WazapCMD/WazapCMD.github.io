@@ -1,4 +1,5 @@
 // Chef d'orchestre : le défilement devient une ligne de temps, la scène et les textes la suivent.
+import { t } from './langue.js';
 import { INFRAS } from './donnees.js';
 import './terminal.js';
 
@@ -62,6 +63,13 @@ document.addEventListener('pointerdown', e => { if (!ile.contains(e.target)) ouv
 document.addEventListener('keydown', e => { if (e.key === 'Escape') ouvrirMenu(false); });
 ile.addEventListener('focusout', e => { if (!ile.contains(e.relatedTarget) && dernierPointeur !== 'mouse') ouvrirMenu(false); });
 document.fonts.ready.then(tailleIle);
+// Changer de langue recharge la page : on revient à la même section
+document.querySelectorAll('[data-langue]').forEach(a => a.addEventListener('click', () => {
+  const v = scrollY / hautEcran();
+  let id = v < 0.5 ? '' : v < T.range[1] ? '#lab' : '#competences';
+  for (const s of ['projets', 'ia', 'certifs', 'parcours', 'terminal', 'contact']) if ($('#' + s).getBoundingClientRect().top < innerHeight * 0.5) id = '#' + s;
+  a.hash = id;
+}));
 
 // ---------- Défilement ----------
 let scene = null;
@@ -81,7 +89,7 @@ function mot(m) {
   if (m) { motGeant.textContent = m; motGeant.style.setProperty('--t', `min(${(98 / (m.length * 0.455)).toFixed(1)}vw, 92svh)`); }
   motGeant.style.opacity = m ? 1 : 0;
 }
-const sections = [['#projets', 'Projets'], ['#ia', "Projets avec l'IA"], ['.methode', 'Ma méthode'], ['#certifs', 'Certifications'], ['#parcours', 'Parcours'], ['#terminal', 'Terminal'], ['#contact', 'Contact']].map(([s, t]) => [$(s), t]);
+const sections = [['#projets', 'Projets'], ['#ia', "Projets avec l'IA"], ['.methode', 'Ma méthode'], ['#certifs', 'Certifications'], ['#parcours', 'Parcours'], ['#terminal', 'Terminal'], ['#contact', 'Contact']].map(([s, nom]) => [$(s), t(nom)]);
 
 // Positions des sections : mesurées une fois, puis seulement quand la page change de taille
 const el = Object.fromEntries(['film', 'accueil', 'nom', 'nomG', 'nomD', 'spirale', 'savoir', 'contact', 'anneau'].map(i => [i, $('#' + i)]));
@@ -122,8 +130,8 @@ function suivre() {
   const surCubes = rc.top < innerHeight && rc.bottom > 0;
   const l = surCubes && !etroit.matches && innerHeight > 540 && theme === 1 && rc.top <= h * 0.1 && rc.bottom > h * 0.6;
   if (l !== lecteur) { lecteur = l; tailleIle(); }
-  let titre = v < 0.5 ? 'Disponible en septembre 2027' : u >= 0 || o < 0.5 ? 'La baie' : 'Compétences';
-  for (const [haut, t] of P.sections) if (haut - y < innerHeight * 0.5) titre = t;
+  let titre = t(v < 0.5 ? 'Disponible en septembre 2027' : u >= 0 || o < 0.5 ? 'La baie' : 'Compétences');
+  for (const [haut, nom] of P.sections) if (haut - y < innerHeight * 0.5) titre = nom;
   chapitre(titre);
 
   if (!scene) return;
@@ -212,6 +220,8 @@ const accueil = $('#accueil');
   suivre();
 })();
 mesurer(); suivre();
+// Arrivée sur une section (#competences…) : sa place n'est connue que maintenant. Un rechargement garde sa position.
+if (location.hash && performance.getEntriesByType('navigation')[0]?.type === 'navigate') document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' });
 
 // ---------- Certifications en éventail ----------
 const CERTIFS = [
@@ -224,7 +234,7 @@ const CERTIFS = [
 const cartes = $$('.carte');
 function choisir(n) {
   cartes.forEach((c, i) => { c.style.setProperty('--i', i - 2); c.style.setProperty('--k', Math.abs(i - n)); c.classList.toggle('choisie', i === n); c.setAttribute('aria-pressed', i === n); });
-  $('#certifTxt').innerHTML = `<h3>${CERTIFS[n][0]}</h3><p>${CERTIFS[n][1]}</p>`;
+  $('#certifTxt').innerHTML = `<h3>${t(CERTIFS[n][0])}</h3><p>${t(CERTIFS[n][1])}</p>`;
 }
 cartes.forEach((c, i) => { c.addEventListener('click', () => choisir(i)); c.addEventListener('focus', () => choisir(i)); });
 choisir(0);

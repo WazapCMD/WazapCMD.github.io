@@ -11,9 +11,12 @@ Site statique servi par GitHub Pages depuis la branche `main`. Chaque push met l
 | `js/main.js` | Défilement, navigation, compétences, certifications |
 | `js/scene.js` | Baie 3D, caméra, lumière, qualité automatique |
 | `js/objets.js` | Les trois objets de « Mes projets avec l'IA » |
+| `js/oeil.js` | L'œil en caractères de L'Œil, dessiné dans une texture |
 | `js/outils3d.js` | Fonctions communes : boîtes, câbles, fusion de géométries |
 | `js/donnees.js` | Machines de chaque infrastructure |
 | `js/terminal.js` | Commandes du terminal |
+| `js/langue.js` | Choix de la langue et traduction de la page |
+| `js/en.js` | Textes anglais |
 | `carnet/` | Articles techniques, avec leurs propres feuilles de style |
 | `vendor/`, `fonts/` | Three.js et polices, en copie locale |
 
@@ -28,6 +31,12 @@ La scène a trois actes :
 3. `final` : la baie remontée, avec une place libre, derrière le contact.
 
 `main.js` traduit la position de défilement en nombres (`explose`, `actif`, `comp`…) et `scene.js` rejoint ces valeurs en douceur. Le défilement vertical n'est jamais bloqué. Dans l'acte `objets`, un geste horizontal change de projet.
+
+## Langues
+
+La page est écrite en français. L'anglais s'active avec le lien EN ou `?lang=en`, et le choix est gardé dans le navigateur. `langue.js` charge alors `en.js` et remplace chaque texte. Un visiteur français ne télécharge pas ce fichier.
+
+Quand un texte français change, sa clé doit changer aussi dans `js/en.js` : sans traduction, le texte reste en français.
 
 ## Performances
 
@@ -56,6 +65,7 @@ Pour ajouter une machine, compléter la liste de l'infrastructure dans `js/donne
 | Essai | Résultat |
 |---|---|
 | 12 tailles d'écran, de 360×640 à 3440×1440, sous Chromium et Safari 27.2 | Aucun débordement ni erreur |
+| Version anglaise, mêmes 12 tailles, sous Safari 27.2 | Aucun débordement, aucun texte oublié |
 | Défilement complet en 1440×900 sous Chromium | 16,7 ms par image en médiane, 17,9 ms au maximum |
 | Sans WebGL, contexte perdu, gestes horizontaux, terminal, sous Chromium et Safari | Conformes |
 | Mouvement réduit, sous Chromium | Aucune erreur |

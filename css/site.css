@@ -172,3 +172,10 @@ main{position:relative;z-index:2}
 .sans-3d .ecran .fiches,.sans-3d .ecran .actes{position:static;width:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:48px;padding:40px var(--marge)}
 .sans-3d .spirale-tete{position:static;padding:0 var(--marge)}
 .sans-3d .fiche-u,.sans-3d .acte{position:static;translate:none;opacity:1;visibility:visible;transform:none}.sans-3d .piece h3,.sans-3d .fiche-u h3,.sans-3d .acte h3{font-size:28px}
+
+/* Langue : EN en haut à droite de l'accueil (écrans larges) et dans le menu de l'île (partout) */
+.traduction body{opacity:0}
+.langue{position:absolute;top:max(10px,env(safe-area-inset-top));right:calc(var(--marge) - 14px);z-index:40;padding:11px 14px;font-size:15px;font-weight:650;text-decoration:none}.langue:hover{text-decoration:underline;text-decoration-color:var(--vert);text-decoration-thickness:3px;text-underline-offset:5px}
+.ile-menu .ile-langue{grid-column:1/-1;text-align:center;color:#c9cbce}
+@media(max-width:479px){.langue{display:none}}
+@media(max-height:540px){.ile-menu{padding-bottom:10px}.ile-menu a{padding:7px 12px}.ile-menu .ile-cv{margin-top:4px}}

@@ -1,4 +1,5 @@
 // Terminal : un vrai prompt, des réponses écrites à l'avance, et l'état du lab lu à la demande.
+import { t, EN, LOCALE, TERMINAL } from './langue.js';
 import { INFRAS } from './donnees.js';
 
 const UNITES = INFRAS[0].unites, MACHINES = UNITES.slice(2); // sans le routeur ni l'hyperviseur
@@ -7,17 +8,17 @@ const entree = document.getElementById('terminalEntree');
 const echap = t => t.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
 
 // Le lab publie lui-même statut.json : des chiffres seulement, aucune adresse ni nom de machine
-const ilYa = s => { const m = Math.round(s / 60), h = Math.round(s / 3600); return m < 2 ? "à l'instant" : m < 60 ? `il y a ${m} min` : h < 36 ? `il y a ${h} h` : `il y a ${Math.round(s / 86400)} j`; };
-const quand = (ts, options) => new Intl.DateTimeFormat('fr-FR', { ...options, timeZone: 'Europe/Paris' }).format(ts * 1000);
+const ilYa = s => { const m = Math.round(s / 60), h = Math.round(s / 3600), il = (n, u) => t(`il y a {n} ${u}`).replace('{n}', n); return m < 2 ? t("à l'instant") : m < 60 ? il(m, 'min') : h < 36 ? il(h, 'h') : il(Math.round(s / 86400), 'j'); };
+const quand = (ts, options) => new Intl.DateTimeFormat(LOCALE, { ...options, timeZone: 'Europe/Paris' }).format(ts * 1000);
 function lireStatut(s) {
   const maintenant = Date.now() / 1000, age = maintenant - s.ts, panne = s.services.total - s.services.up, sv = s.sauvegarde || {};
   const heure = sv.fin && quand(sv.fin, { hour: '2-digit', minute: '2-digit' });
   return [
-    `● ${age > 30 * 3600 ? 'Dernier relevé du lab' : panne > 0 ? `Lab en ligne · ${panne} service${panne > 1 ? 's' : ''} en panne` : 'Lab en ligne'}`,
-    `  ${s.services.up}/${s.services.total} services répondent`,
-    s.dispo24 != null && `  dispo 24 h : ${String(s.dispo24).replace('.', ',')} %`,
-    sv.fin && `  sauvegarde ${maintenant - sv.fin < 20 * 3600 ? 'cette nuit' : `le ${quand(sv.fin, { day: 'numeric', month: 'short' })}`} à ${heure} ${sv.ok ? '✓' : '✕'}`,
-    `  relevé ${ilYa(age)}`,
+    `● ${age > 30 * 3600 ? t('Dernier relevé du lab') : t('Lab en ligne') + (panne > 0 ? ` · ${panne} ${t(panne > 1 ? 'services en panne' : 'service en panne')}` : '')}`,
+    `  ${s.services.up}/${s.services.total} ${t('services répondent')}`,
+    s.dispo24 != null && `  ${t('dispo 24 h :')} ${EN ? s.dispo24 + '%' : String(s.dispo24).replace('.', ',') + ' %'}`,
+    sv.fin && `  ${t('sauvegarde')} ${maintenant - sv.fin < 20 * 3600 ? t('cette nuit') : `${t('le')} ${quand(sv.fin, { day: 'numeric', month: 'short' })}`} ${t('à')} ${heure} ${sv.ok ? '✓' : '✕'}`,
+    `  ${t('relevé')} ${ilYa(age)}`,
   ].filter(Boolean).join('\n');
 }
 async function statut() {
@@ -25,7 +26,7 @@ async function statut() {
     const r = await fetch('statut.json?t=' + Math.floor(Date.now() / 300000), { cache: 'no-store' }), s = r.ok && await r.json();
     if (s && s.ts && s.services && !s._exemple) return lireStatut(s);
   } catch (e) { /* pas de relevé */ }
-  return 'statut : aucun relevé reçu du lab pour le moment.';
+  return t('statut : aucun relevé reçu du lab pour le moment.');
 }
 
 const COMMANDES = {
@@ -64,26 +65,27 @@ règles     aucun secret, instantané avant d'agir, une étape puis un contrôle
 mémoire    second cerveau Obsidian, journal tenu à chaque tâche
 formation  Phocelia : former les équipes, automatiser les PME
 certifs    Google Gemini Student et Educator`,
-  lab: () => 'VMID       NOM            RÔLE\n' + MACHINES.map(u => {
+  lab: () => `VMID       ${t('NOM').padEnd(14)} ${t('RÔLE')}\n` + MACHINES.map(u => {
     const [id, ...n] = u.code.split(/\s{2,}/);
     return `${id.padEnd(10)} ${n.join(' ').padEnd(14)} ${u.titre[0].toLowerCase()}${u.titre.slice(1)}`;
-  }).join('\n') + `\n\n${MACHINES.length} conteneurs et VM sur 1 hyperviseur · sauvegarde chaque nuit à 02:00`,
-  cv: () => { const a = document.createElement('a'); a.href = 'CV_Nael_Talbi.pdf'; a.download = ''; setTimeout(() => a.click(), 400); return 'Téléchargement de CV_Nael_Talbi.pdf…'; },
+  }).join('\n') + `\n\n${MACHINES.length} ${t('conteneurs et VM sur 1 hyperviseur · sauvegarde chaque nuit à 02:00')}`,
+  cv: () => { const a = document.createElement('a'); a.href = 'CV_Nael_Talbi.pdf'; a.download = ''; setTimeout(() => a.click(), 400); return t('Téléchargement de CV_Nael_Talbi.pdf…'); },
   contact: () => `e-mail    talbinael10@gmail.com
 linkedin  linkedin.com/in/nael-talbi
 github    github.com/WazapCMD`,
   status: statut,
 };
+if (TERMINAL) for (const c in TERMINAL) COMMANDES[c] = () => TERMINAL[c];
 function repondre(c) {
   const mot = c.split(' ')[0];
   if (!c) return '';
-  if (/^sudo hire( nael)?$/.test(c)) { setTimeout(() => document.getElementById('contact').scrollIntoView({ behavior: 'smooth' }), 900); return '[sudo] accès accordé. Ouverture du contact…'; }
-  if (mot === 'sudo') return "nael n'est pas dans le fichier sudoers. Cet incident sera signalé.";
+  if (/^sudo hire( nael)?$/.test(c)) { setTimeout(() => document.getElementById('contact').scrollIntoView({ behavior: 'smooth' }), 900); return t('[sudo] accès accordé. Ouverture du contact…'); }
+  if (mot === 'sudo') return t("nael n'est pas dans le fichier sudoers. Cet incident sera signalé.");
   if (/^ls( -la| lab)?$/.test(c)) return COMMANDES.lab();
-  if (/^(cat|less|more) /.test(c)) return `${c.split(' ')[1]} : permission refusée (moindre privilège, désolé)`;
-  if (mot === 'rm') return 'Refusé. Ici, on fait un instantané avant de supprimer quoi que ce soit.';
+  if (/^(cat|less|more) /.test(c)) return `${c.split(' ')[1]}${EN ? ':' : ' :'} ${t('permission refusée (moindre privilège, désolé)')}`;
+  if (mot === 'rm') return t('Refusé. Ici, on fait un instantané avant de supprimer quoi que ce soit.');
   const cle = c === 'systemctl status' ? 'status' : c.toLowerCase();
-  return Object.prototype.hasOwnProperty.call(COMMANDES, cle) ? COMMANDES[cle]() : `${mot} : commande introuvable. Tapez help.`;
+  return Object.prototype.hasOwnProperty.call(COMMANDES, cle) ? COMMANDES[cle]() : `${mot}${EN ? ':' : ' :'} ${t('commande introuvable. Tapez help.')}`;
 }
 
 const index = document.getElementById('terminalRaccourcis');

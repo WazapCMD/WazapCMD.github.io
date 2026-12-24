@@ -1,5 +1,16 @@
 # Journal des versions
 
+## v2.2, 24 décembre 2026 : L'Œil
+
+- « Mes projets avec l'IA » : L'Œil prend la place de « La prochaine », avec son œil en caractères, animé en 3D.
+
+## v2.1, 22 décembre 2026 : version anglaise
+
+- Retour de l'anglais : lien EN en haut de l'accueil et dans le menu. Baie, compétences, projets et terminal compris.
+- Le CV et le carnet restent en français, et c'est indiqué.
+- Changer de langue garde la section en cours.
+- Menu resserré sur téléphone couché.
+
 ## v2, 22 décembre 2026 : refonte 3D
 
 **Nouveau**

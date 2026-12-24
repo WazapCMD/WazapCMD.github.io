@@ -1,8 +1,10 @@
 // Mes projets avec l'IA : trois vrais objets, posés côte à côte, qui glissent de l'un à l'autre.
 //   0 : un écran qui affiche ce portfolio, et la baie qui en sort
 //   1 : un MacBook qui s'ouvre, puis l'encoche qui se déplie (Hilo)
-//   2 : une icône d'application vue en éclaté, encore en construction
+//   2 : l'œil de l'application L'Œil, qui regarde autour de lui et corrige une date
+import { t } from './langue.js';
 import * as THREE from '../vendor/three.module.js?v=min';
+import { creerOeil } from './oeil.js';
 import { VERT, boite, fusionner, borne, lisse, adoucir, melange } from './outils3d.js';
 
 const ECART = 10; // distance entre deux objets : le voisin est hors cadre
@@ -44,7 +46,7 @@ export function creerObjets() {
     const site = dessin(4.7, 2.75, 1880, (c, w, h) => {
       rond(c, 0, 0, w, h, 26, '#fff');
       rond(c, w / 2 - 190, 26, 380, 58, 29, '#000'); rond(c, w / 2 - 160, 49, 13, 13, 7, '#00c853');
-      c.fillStyle = '#fff'; c.font = '600 25px Archivo, sans-serif'; c.textBaseline = 'middle'; c.fillText('Disponible en 2027', w / 2 - 130, 57);
+      c.fillStyle = '#fff'; c.font = '600 25px Archivo, sans-serif'; c.textBaseline = 'middle'; c.fillText(t('Disponible en 2027'), w / 2 - 130, 57);
       c.fillStyle = '#0b0b0c'; c.font = '900 330px Archivo, sans-serif';
       const mot = (m, x, l) => { c.save(); c.translate(x, h * 0.49); c.scale(l / c.measureText(m).width, 1.25); c.fillText(m, 0, 0); c.restore(); };
       mot('NAEL', 60, 640); mot('TALBI', w - 700, 640);
@@ -114,18 +116,27 @@ export function creerObjets() {
   const egal = [0, 1, 2, 3, 4].map(i => { const b = new THREE.Mesh(new THREE.PlaneGeometry(0.03, 0.28), new THREE.MeshBasicMaterial({ color: VERT, transparent: true })); b.position.set(LI / 2 - 0.38 + i * 0.056, -0.35, 0.002); lecteur.add(b); return b; });
   mac.add(socle, clavier, capot);
 
-  // ---------- 2. La prochaine ----------
-  const icone = new THREE.Group(), couches = [];
+  // ---------- 2. L'Œil ----------
+  const oeil = new THREE.Group(), carte = new THREE.Group();
+  const LO = 4.9, HO = 3, iris = document.createElement('canvas'), regarder = creerOeil(iris, matchMedia('(max-width: 760px)').matches ? 1 : 1.5);
+  regarder(1, 0, 0, 0.15);
+  const image = new THREE.CanvasTexture(iris); image.colorSpace = THREE.SRGBColorSpace; image.anisotropy = 8;
   {
-    [M.alu, M.noir, M.vert, new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.4, emissive: 0x4a4a4a })].forEach((m, i) => { const c = plaque(2.75, 2.75, i === 2 ? 0.06 : 0.15, 0.66, m, 0.025); couches.push(c); icone.add(c); });
-    const plan = dessin(2.75, 2.75, 1100, (c, w) => {
-      c.strokeStyle = '#0b0b0c'; c.lineWidth = 9; c.setLineDash([34, 26]); c.beginPath(); c.roundRect(110, 110, w - 220, w - 220, 180); c.stroke();
-      c.setLineDash([]); c.lineCap = 'round'; c.lineWidth = 34; c.beginPath(); c.moveTo(w / 2, w * 0.39); c.lineTo(w / 2, w * 0.61); c.moveTo(w * 0.39, w / 2); c.lineTo(w * 0.61, w / 2); c.stroke();
-    }); plan.position.z = 0.077; couches[3].add(plan);
+    const dalle = plaque(LO, HO, 0.16, 0.3, M.noir, 0.025);
+    const vue = new THREE.Mesh(new THREE.PlaneGeometry(4.6, 4.6 * 34 * 16 / (132 * 8)), new THREE.MeshBasicMaterial({ map: image, transparent: true })); vue.position.set(0, 0.1, 0.084);
+    oeil.add(dalle, vue, carte);
+    const fond = plaque(2.3, 0.84, 0.07, 0.2, M.blanc, 0.012);
+    const texte = dessin(2.3, 0.84, 1150, (c, w, h) => { // ce que fait l'application : l'erreur barrée, le bon fait
+      c.textBaseline = 'middle'; c.font = '700 150px Archivo, sans-serif';
+      c.fillStyle = '#8b8d90'; c.fillText('1899', 80, h / 2 + 8); const l = c.measureText('1899').width; rond(c, 68, h / 2 - 9, l + 24, 17, 8, '#e0231a');
+      c.fillStyle = '#0b0b0c'; c.fillText('1889', 520, h / 2 + 8);
+      c.strokeStyle = '#00c853'; c.lineWidth = 24; c.lineCap = c.lineJoin = 'round'; c.beginPath(); c.moveTo(962, h / 2 + 4); c.lineTo(994, h / 2 + 36); c.lineTo(1052, h / 2 - 34); c.stroke();
+    }); texte.position.z = 0.037; carte.add(fond, texte);
   }
-  const acteurs = [ecran, mac, icone];
+  let peint = -1;
+  const acteurs = [ecran, mac, oeil];
   acteurs.forEach(a => g.add(a));
-  for (const [a, k] of [[ecran, 0.92], [mac, 0.94]]) { a.scale.setScalar(k); a.position.y = SOL * (1 - k); }
+  for (const [a, k] of [[ecran, 0.92], [mac, 0.94], [oeil, 0.92]]) { a.scale.setScalar(k); a.position.y = SOL * (1 - k); }
 
   let but = 0, pos = 0, vit = 0; const vie = [0, 0, 0];
   return {
@@ -157,10 +168,15 @@ export function creerObjets() {
         barre.scale.x = melange(0.2, 1.86, (t / 24) % 1);
         egal.forEach((b, i) => { b.scale.y = doux ? 0.35 + 0.65 * Math.abs(Math.sin(t * (3.1 + i * 0.7) + i * 1.7)) : 0.7; });
       }
-      if (icone.visible) { // les couches s'écartent et se resserrent
-        const s = lisse(borne(vie[2])) * (doux ? 0.62 + 0.38 * Math.sin(t * 0.8) : 0.8), pas = 0.13 + s * 0.6;
-        couches.forEach((c, i) => { c.position.z = (i - 1.5) * pas; });
-        icone.rotation.y += 0.38 + Math.sin(t * 0.4) * 0.12 * doux; icone.rotation.x = -0.2; icone.position.y = 0.25 + Math.sin(t * 0.9) * 0.05 * doux;
+      if (oeil.visible) { // l'œil s'ouvre, puis la correction se pose devant
+        const v = vie[2], o = adoucir(borne(v / 0.5)), k = adoucir(borne((v - 0.4) / 0.5));
+        oeil.position.y = -0.12 + Math.sin(t * 0.9) * 0.04 * doux; oeil.rotation.y += Math.sin(t * 0.45) * 0.1 * doux;
+        carte.visible = k > 0.01; carte.position.set(melange(0.9, 1.35, k), -1.32, melange(0.1, 0.5, k)); carte.scale.setScalar(Math.max(k, 0.01));
+        const n = Math.floor(t * 14); // 14 images par seconde suffisent à des caractères
+        if (n !== peint && (doux || peint < 0 || v < 1)) {
+          peint = n; const c = t % 5.2, cil = doux && c < 0.26 ? Math.sin(c / 0.26 * Math.PI) : 0;
+          regarder(Math.max(1 - o, cil), (0.11 * Math.sin(t * 0.55) + 0.05 * Math.sin(t * 1.3)) * doux, 0.03 * Math.sin(t * 0.8) * doux, 0.15 + 0.012 * Math.sin(t * 1.1) * doux); image.needsUpdate = true;
+        }
       }
     },
   };

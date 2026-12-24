@@ -1,3 +1,5 @@
+import { t } from './langue.js';
+
 // Infra précédente (jusqu'au 15/12/2026), de haut en bas de la baie.
 const ANCIENNE = [
   { code: 'RTR-01  DD-WRT', sous: 'routeur · VLAN · pare-feu', u: 1, type: 'routeur',
@@ -85,5 +87,11 @@ const INFRAS = [
 ];
 // Mot géant affiché derrière la machine active
 const MOTS = { 'RTR-01': 'RÉSEAU', PVE: 'PROXMOX', '102': 'DNS', '103': 'ALERTE', '104': '02:00', '106': 'HTTPS', '105': 'PORTAIL', '107': 'ANNUAIRE', '113': 'AGENTS', '108': 'PARC', '109': 'FILTRE', '110': 'TEST', FW: 'PFSENSE', SW: 'SWITCH', DNS: 'DNS', MON: 'ALERTE', CLOUD: 'CLOUD' };
-INFRAS.forEach(f => f.unites.forEach(u => { const [id, nom] = u.code.split(/\s{2,}/); u.mot = MOTS[id] || MOTS[id.split(' ')[0]] || nom; }));
+for (const f of INFRAS) {
+  f.nom = t(f.nom);
+  f.unites = f.unites.map(u => { // copies : une machine peut servir à deux infrastructures
+    const [id, nom] = u.code.split(/\s{2,}/);
+    return { ...u, titre: t(u.titre), texte: t(u.texte), sous: t(u.sous), tags: u.tags.map(t), mot: t(MOTS[id] || MOTS[id.split(' ')[0]] || nom) };
+  });
+}
 export { INFRAS };
